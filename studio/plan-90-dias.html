@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan 90 días · Ecosystem Launch</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:wght@800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 100: '#e8efe8', 500: '#7a9e7a', 600: '#6b8b6b', 700: '#5a7a5a' }, accent: { 100: '#f4ead8', 500: '#c8a882', 600: '#b09068' }, ink: { 50: '#faf8f3', 100: '#f4f0e6', 200: '#e8e3d8', 600: '#6b6b6b', 800: '#3d3d3d', 900: '#2a2a2a' } }, fontFamily: { sans: ['Inter'], display: ['Fraunces'], mono: ['JetBrains Mono'] } } } };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { background: #faf8f3; color: #2a2a2a; font-family: 'Inter', sans-serif; }
+  .month-col { transition: all 0.3s; }
+  .week-row { transition: all 0.15s; border-left: 3px solid transparent; }
+  .week-row:hover { border-left-color: #7a9e7a; padding-left: 0.5rem; background: #f4f0e6; }
+  .display { font-family: 'Fraunces', serif; letter-spacing: -0.03em; }
+  .glow { box-shadow: 0 20px 60px rgba(122, 158, 122, 0.15); }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-7xl mx-auto px-6 py-12">
+
+  <!-- ─── HEADER ─────────────────────────── -->
+  <header class="mb-12 text-center">
+    <p class="text-xs uppercase tracking-widest text-primary-500 font-bold mb-3">Roadmap integrado · 3 tracks</p>
+    <h1 class="display text-5xl md:text-7xl mb-4">
+      90 días para tu<br>
+      <span class="italic text-primary-500">ecosistema completo</span>
+    </h1>
+    <p class="text-xl text-ink-600 max-w-3xl mx-auto">
+      Combinando servicios + productos + cohort + creator content.
+      Cada mes desbloquea un track. Compound effect.
+    </p>
+  </header>
+
+  <!-- ─── PROYECCIÓN GLOBAL ─────────── -->
+  <section class="grid md:grid-cols-3 gap-4 mb-12">
+    <div class="p-6 rounded-2xl border border-primary-500/30 bg-gradient-to-br from-primary-500/10 to-transparent">
+      <p class="text-xs uppercase tracking-widest text-primary-500 font-bold mb-2">MES 1 · SERVICIOS</p>
+      <h3 class="display text-4xl mb-2">€2k - €5k</h3>
+      <p class="text-sm text-ink-600">Lanzar agencia. Primer cliente cobrado. Modelo validado.</p>
+    </div>
+    <div class="p-6 rounded-2xl border-2 border-accent-500 bg-accent-500/10 glow">
+      <p class="text-xs uppercase tracking-widest text-accent-500 font-bold mb-2">MES 2 · PRODUCTO</p>
+      <h3 class="display text-4xl mb-2">€5k - €12k</h3>
+      <p class="text-sm text-ink-600">Lanzar 12-Skills Pro. Primeras 30-100 ventas. Content motor.</p>
+    </div>
+    <div class="p-6 rounded-2xl border border-purple-500/30 bg-purple-500/10">
+      <p class="text-xs uppercase tracking-widest text-purple-400 font-bold mb-2">MES 3 · COHORT</p>
+      <h3 class="display text-4xl mb-2">€10k - €25k</h3>
+      <p class="text-sm text-ink-600">Lanzar cohorte 8 semanas. Mix de los 3 tracks operando.</p>
+    </div>
+  </section>
+
+  <p class="text-center text-sm text-ink-600/70 mb-12">
+    💡 Proyección realista. Mes 1 es validación (1-3 clientes). Mes 2 escala con audiencia. Mes 3 desbloquea ticket alto.
+  </p>
+
+  <!-- ─── 3 MESES KANBAN ─────────────── -->
+  <div class="space-y-12">
+
+    <!-- ═══ MES 1: AGENCIA + SETUP ═══ -->
+    <section class="month-col">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-primary-500 flex items-center justify-center display text-3xl text-ink-900 font-black">1</div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-primary-500 font-bold">MES 1 · DÍAS 1-30</p>
+          <h2 class="display text-4xl">Lanzar la agencia</h2>
+          <p class="text-sm text-ink-600">Track 1 prioritario · Setup ecosistema base</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-4">
+
+        <!-- SEMANA 1 -->
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-primary-500">SEMANA 1 · SETUP</p>
+            <span class="text-xs text-ink-600/70">~8h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📌 Dominio personal (jorgeagency.com)</div>
+            <div class="week-row pl-2 py-1">🏢 Deploy studio/index.html en Vercel</div>
+            <div class="week-row pl-2 py-1">💳 5 Stripe Payment Links</div>
+            <div class="week-row pl-2 py-1">📅 Calendly + Loom configurados</div>
+            <div class="week-row pl-2 py-1">📱 Perfil LinkedIn optimizado</div>
+            <div class="week-row pl-2 py-1">📝 Onboarding Notion template</div>
+            <div class="week-row pl-2 py-1">📧 ConvertKit + welcome email</div>
+          </div>
+        </div>
+
+        <!-- SEMANA 2 -->
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-accent-500">SEMANA 2 · OUTREACH</p>
+            <span class="text-xs text-ink-600/70">~10h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">🎯 Lista 100 founders Apollo</div>
+            <div class="week-row pl-2 py-1">💬 30 DM LinkedIn/día (cold)</div>
+            <div class="week-row pl-2 py-1">📧 Email a 30 contactos warm</div>
+            <div class="week-row pl-2 py-1">📝 1 post LinkedIn build-in-public</div>
+            <div class="week-row pl-2 py-1">🌍 Posts comunidades (IH, Reddit)</div>
+            <div class="week-row pl-2 py-1">💰 Test ad €100 LinkedIn</div>
+            <div class="week-row pl-2 py-1">🎬 Grabar primer demo Loom</div>
+          </div>
+        </div>
+
+        <!-- SEMANA 3 -->
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-green-400">SEMANA 3 · CIERRE</p>
+            <span class="text-xs text-ink-600/70">~5h delivery</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📞 6 discovery calls (30min)</div>
+            <div class="week-row pl-2 py-1">🎉 Cerrar 2-3 paquetes</div>
+            <div class="week-row pl-2 py-1">💸 PRIMER PAGO recibido</div>
+            <div class="week-row pl-2 py-1">⚡ Delivery cliente #1 (con skills)</div>
+            <div class="week-row pl-2 py-1">⭐ Pedir testimonio + caso</div>
+            <div class="week-row pl-2 py-1">📲 Aplicar testimonio en web</div>
+            <div class="week-row pl-2 py-1">💬 Post LinkedIn con caso real</div>
+          </div>
+        </div>
+
+        <!-- SEMANA 4 -->
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-purple-400">SEMANA 4 · OPTIMIZAR</p>
+            <span class="text-xs text-ink-600/70">~3h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📊 Análisis: qué canal funcionó</div>
+            <div class="week-row pl-2 py-1">📈 Subir precios +20%</div>
+            <div class="week-row pl-2 py-1">🎁 Lanzar retainer pack</div>
+            <div class="week-row pl-2 py-1">📚 Preparar lanzamiento producto</div>
+            <div class="week-row pl-2 py-1">🎬 Plan content mes 2 (12 ideas)</div>
+            <div class="week-row pl-2 py-1">📩 Newsletter #1 enviada</div>
+            <div class="week-row pl-2 py-1">🔁 Plan mes 2 (Producto)</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-6 p-4 rounded-xl bg-primary-500/10 border border-primary-500/30 text-sm">
+        <strong class="text-primary-400">✓ CHECKPOINT MES 1:</strong>
+        <span class="text-ink-800"> Web live · 2-3 clientes pagados (€2k-€5k) · 1-2 testimonios reales · Lista email 50-150 subs · Plan mes 2 listo</span>
+      </div>
+    </section>
+
+    <!-- ═══ MES 2: PRODUCTO + CONTENT ═══ -->
+    <section class="month-col">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-accent-500 flex items-center justify-center display text-3xl text-ink-900 font-black">2</div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-accent-500 font-bold">MES 2 · DÍAS 31-60</p>
+          <h2 class="display text-4xl">Lanzar el producto</h2>
+          <p class="text-sm text-ink-600">Track 3 (12-Skills Pro) + Content motor</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-4">
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-accent-500">SEMANA 5 · PROD LAUNCH</p>
+            <span class="text-xs text-ink-600/70">~10h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📦 Empaquetar 12 skills (ZIP)</div>
+            <div class="week-row pl-2 py-1">☁️ Subir ZIP a Cloudflare R2</div>
+            <div class="week-row pl-2 py-1">💳 Stripe Payment Links productos</div>
+            <div class="week-row pl-2 py-1">📧 Email auto post-compra (Zapier)</div>
+            <div class="week-row pl-2 py-1">🎥 Video demo principal (3 min)</div>
+            <div class="week-row pl-2 py-1">🎬 12 micro-videos (1 por skill)</div>
+            <div class="week-row pl-2 py-1">📝 Sales page producto en web</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-primary-500">SEMANA 6 · BETA</p>
+            <span class="text-xs text-ink-600/70">~8h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">👥 30 beta testers (€47 early bird)</div>
+            <div class="week-row pl-2 py-1">⭐ Recoger 10 testimonios reales</div>
+            <div class="week-row pl-2 py-1">🐛 Fix issues del beta</div>
+            <div class="week-row pl-2 py-1">📚 Docs públicas (Notion/GitBook)</div>
+            <div class="week-row pl-2 py-1">💬 Lanzar Discord comunidad</div>
+            <div class="week-row pl-2 py-1">📩 Pre-launch email a lista</div>
+            <div class="week-row pl-2 py-1">📈 Continuar agencia (2-3 clientes)</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-accent-500">SEMANA 7 · LAUNCH</p>
+            <span class="text-xs text-ink-600/70">~12h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">🚀 Product Hunt (martes 00:01 PT)</div>
+            <div class="week-row pl-2 py-1">🟠 Hacker News Show HN</div>
+            <div class="week-row pl-2 py-1">🐦 Twitter thread launch</div>
+            <div class="week-row pl-2 py-1">💼 LinkedIn post + ads €300</div>
+            <div class="week-row pl-2 py-1">🔴 Reddit posts (r/SaaS, r/IH)</div>
+            <div class="week-row pl-2 py-1">📧 Email blast a 200+ subs</div>
+            <div class="week-row pl-2 py-1">🤝 Outreach partners (Beehiiv, etc.)</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-purple-400">SEMANA 8 · ITERAR</p>
+            <span class="text-xs text-ink-600/70">~6h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📊 Análisis: canal mejor conversion</div>
+            <div class="week-row pl-2 py-1">💡 Iterar pricing si <2% conv</div>
+            <div class="week-row pl-2 py-1">🎯 Affiliate program 30%</div>
+            <div class="week-row pl-2 py-1">📧 3 newsletters publicadas</div>
+            <div class="week-row pl-2 py-1">💼 4-5 clientes agencia delivery</div>
+            <div class="week-row pl-2 py-1">📅 Preparar cohorte mes 3</div>
+            <div class="week-row pl-2 py-1">🎬 Crear teaser cohorte</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-6 p-4 rounded-xl bg-accent-500/10 border border-accent-500/30 text-sm">
+        <strong class="text-accent-500">✓ CHECKPOINT MES 2:</strong>
+        <span class="text-ink-800"> 30-100 ventas producto (€8k-€30k) · 4-7 clientes agencia activos (€5k-€15k) · Newsletter 500+ subs · 5 testimonios reales</span>
+      </div>
+    </section>
+
+    <!-- ═══ MES 3: COHORT + ESCALAR ═══ -->
+    <section class="month-col">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-purple-500 flex items-center justify-center display text-3xl text-ink-900 font-black">3</div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-purple-400 font-bold">MES 3 · DÍAS 61-90</p>
+          <h2 class="display text-4xl">Lanzar la cohorte</h2>
+          <p class="text-sm text-ink-600">Track 2 · Premium high-touch · Escalar lo que funciona</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-4">
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-purple-400">SEMANA 9 · COHORT PREP</p>
+            <span class="text-xs text-ink-600/70">~12h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📚 Curriculum cohorte (8 semanas)</div>
+            <div class="week-row pl-2 py-1">💳 Stripe sub o pago único €1997</div>
+            <div class="week-row pl-2 py-1">📅 Calendar 8 calls grupales</div>
+            <div class="week-row pl-2 py-1">📲 App / Slack del cohort</div>
+            <div class="week-row pl-2 py-1">🎯 Sales page del cohort</div>
+            <div class="week-row pl-2 py-1">📩 Email pre-launch a lista (1k+ subs)</div>
+            <div class="week-row pl-2 py-1">🎬 Webinar gratuito anuncio cohorte</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-primary-500">SEMANA 10 · COHORT LAUNCH</p>
+            <span class="text-xs text-ink-600/70">~10h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">🎬 Webinar anuncio (300-500 attendees)</div>
+            <div class="week-row pl-2 py-1">🚀 Carrito abierto 48h</div>
+            <div class="week-row pl-2 py-1">🎯 Objetivo: 8-12 plazas cerradas</div>
+            <div class="week-row pl-2 py-1">📧 Secuencia urgencia (3 emails)</div>
+            <div class="week-row pl-2 py-1">🌟 Continuar producto + agencia</div>
+            <div class="week-row pl-2 py-1">🎓 Empezar cohorte (semana 1/8)</div>
+            <div class="week-row pl-2 py-1">📊 Recoger feedback inicial</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-accent-500">SEMANA 11 · ESCALAR</p>
+            <span class="text-xs text-ink-600/70">~8h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">💼 Contratar 1 freelance dev part-time</div>
+            <div class="week-row pl-2 py-1">📚 SOP del delivery agencia</div>
+            <div class="week-row pl-2 py-1">🤖 Automatizar emails post-compra</div>
+            <div class="week-row pl-2 py-1">🎬 YouTube channel start (1 video/sem)</div>
+            <div class="week-row pl-2 py-1">📈 Affiliate primeros pagos</div>
+            <div class="week-row pl-2 py-1">🧪 Test paid ads producto (€500)</div>
+            <div class="week-row pl-2 py-1">🎓 Cohorte semana 3/8</div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-ink-200">
+          <div class="flex justify-between items-center mb-4 pb-3 border-b border-ink-200">
+            <p class="text-xs font-bold text-green-400">SEMANA 12 · REVIEW Q1</p>
+            <span class="text-xs text-ink-600/70">~5h</span>
+          </div>
+          <div class="space-y-2 text-sm">
+            <div class="week-row pl-2 py-1">📊 Revisión Q1 completa</div>
+            <div class="week-row pl-2 py-1">💰 Total ingresos · margen · NPS</div>
+            <div class="week-row pl-2 py-1">📈 Pivotar lo que no funciona</div>
+            <div class="week-row pl-2 py-1">📅 Plan Q2 (3 meses siguientes)</div>
+            <div class="week-row pl-2 py-1">🎯 Decisión: ¿2º cohorte? ¿SaaS?</div>
+            <div class="week-row pl-2 py-1">🎉 Caso éxito de cohorte #1</div>
+            <div class="week-row pl-2 py-1">🚀 Anunciar plan Q2 a comunidad</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-6 p-4 rounded-xl bg-purple-500/10 border border-purple-500/30 text-sm">
+        <strong class="text-purple-400">✓ CHECKPOINT MES 3 · Q1 CIERRE:</strong>
+        <span class="text-ink-800"> 8-12 cohort cerrado (€16k-€24k) · 80-200 ventas producto · 6-10 clientes agencia · €30k-€60k Q1 total</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ─── DISTRIBUCIÓN INGRESOS ─────────────── -->
+  <section class="mt-16 p-8 rounded-3xl border border-ink-200 bg-white">
+    <h2 class="display text-3xl mb-6">Distribución esperada Q1</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div>
+        <p class="text-sm text-ink-600 mb-4">Ingresos por track (proyección realista):</p>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Track 1 · Servicios (agencia)</span>
+              <span class="font-bold text-primary-500">€18k-€30k</span>
+            </div>
+            <div class="h-2 bg-primary-500/20 rounded-full overflow-hidden"><div class="h-full bg-primary-500" style="width: 60%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Track 3 · Producto digital</span>
+              <span class="font-bold text-accent-500">€8k-€20k</span>
+            </div>
+            <div class="h-2 bg-accent-500/20 rounded-full overflow-hidden"><div class="h-full bg-accent-500" style="width: 30%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Track 2 · Cohorte</span>
+              <span class="font-bold text-purple-400">€10k-€20k</span>
+            </div>
+            <div class="h-2 bg-purple-500/20 rounded-full overflow-hidden"><div class="h-full bg-purple-500" style="width: 25%"></div></div>
+          </div>
+        </div>
+        <div class="mt-6 p-4 bg-ink-100 rounded-xl">
+          <p class="text-sm text-ink-600 mb-1">TOTAL Q1 (90 días)</p>
+          <p class="display text-4xl text-ink-900">€36k - €70k</p>
+          <p class="text-xs text-ink-600/70 mt-2">~€500-€2k/día promediado</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-sm text-ink-600 mb-4">Esfuerzo por track (horas/semana):</p>
+        <div class="space-y-3">
+          <div class="p-3 bg-ink-100 rounded-xl">
+            <p class="font-bold mb-1">Track 1 (servicios)</p>
+            <p class="text-sm text-ink-600">15-25h/sem · alto ticket · delivery + sales</p>
+          </div>
+          <div class="p-3 bg-ink-100 rounded-xl">
+            <p class="font-bold mb-1">Track 3 (producto)</p>
+            <p class="text-sm text-ink-600">5-10h/sem · pasivo tras setup · content + soporte</p>
+          </div>
+          <div class="p-3 bg-ink-100 rounded-xl">
+            <p class="font-bold mb-1">Track 2 (cohorte)</p>
+            <p class="text-sm text-ink-600">8-12h/sem · solo durante cohort · alto-margen</p>
+          </div>
+          <div class="p-3 bg-ink-100 rounded-xl">
+            <p class="font-bold mb-1">Content (motor inbound)</p>
+            <p class="text-sm text-ink-600">5h/sem · LinkedIn + Newsletter + Twitter</p>
+          </div>
+        </div>
+        <p class="text-xs text-ink-600/70 mt-4">⚠️ Total: 33-52h/sem. Es trabajo serio. Después semana 4-6, considerar freelance dev support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INVERSIÓN BREAKDOWN ─────────────── -->
+  <section class="mt-12 p-8 rounded-3xl border border-ink-200 bg-white">
+    <h2 class="display text-3xl mb-6">€3k inversión inicial · breakdown</h2>
+    <div class="grid md:grid-cols-3 gap-3 text-sm">
+      <div class="p-4 bg-ink-100 rounded-xl">
+        <p class="text-xs uppercase tracking-widest text-primary-500 font-bold mb-3">FIJOS · €270/MES</p>
+        <ul class="space-y-2">
+          <li class="flex justify-between"><span>Apollo.io</span><span class="font-mono">€100</span></li>
+          <li class="flex justify-between"><span>LinkedIn Premium</span><span class="font-mono">€60</span></li>
+          <li class="flex justify-between"><span>ConvertKit (10k)</span><span class="font-mono">€30</span></li>
+          <li class="flex justify-between"><span>Calendly + Loom</span><span class="font-mono">€25</span></li>
+          <li class="flex justify-between"><span>Cloudflare R2 (ZIP)</span><span class="font-mono">€5</span></li>
+          <li class="flex justify-between"><span>Otros (varios)</span><span class="font-mono">€50</span></li>
+        </ul>
+      </div>
+      <div class="p-4 bg-ink-100 rounded-xl">
+        <p class="text-xs uppercase tracking-widest text-accent-500 font-bold mb-3">ÚNICOS · €145</p>
+        <ul class="space-y-2">
+          <li class="flex justify-between"><span>Dominios (2x)</span><span class="font-mono">€30</span></li>
+          <li class="flex justify-between"><span>Logo / branding</span><span class="font-mono">€50</span></li>
+          <li class="flex justify-between"><span>Foto profesional</span><span class="font-mono">€30</span></li>
+          <li class="flex justify-between"><span>Notion Pro</span><span class="font-mono">€10</span></li>
+          <li class="flex justify-between"><span>Twitter Premium</span><span class="font-mono">€25</span></li>
+        </ul>
+      </div>
+      <div class="p-4 bg-ink-100 rounded-xl">
+        <p class="text-xs uppercase tracking-widest text-purple-400 font-bold mb-3">ADS · €1.500</p>
+        <ul class="space-y-2">
+          <li class="flex justify-between"><span>LinkedIn Ads (mes 1)</span><span class="font-mono">€100</span></li>
+          <li class="flex justify-between"><span>LinkedIn Ads (mes 2)</span><span class="font-mono">€300</span></li>
+          <li class="flex justify-between"><span>Twitter Ads (launch)</span><span class="font-mono">€400</span></li>
+          <li class="flex justify-between"><span>Product Hunt boost</span><span class="font-mono">€200</span></li>
+          <li class="flex justify-between"><span>Buffer mes 3</span><span class="font-mono">€500</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-6 grid grid-cols-2 gap-3">
+      <div class="p-4 bg-primary-500/10 border border-primary-500/30 rounded-xl">
+        <p class="text-xs uppercase tracking-widest text-primary-500 font-bold mb-1">TOTAL 3 MESES</p>
+        <p class="display text-3xl">€2.455</p>
+        <p class="text-xs text-ink-600/70">€810/mes promedio</p>
+      </div>
+      <div class="p-4 bg-accent-500/10 border border-accent-500/30 rounded-xl">
+        <p class="text-xs uppercase tracking-widest text-accent-500 font-bold mb-1">BUFFER DISPONIBLE</p>
+        <p class="display text-3xl">€545</p>
+        <p class="text-xs text-ink-600/70">Para imprevistos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BOTTOM ───────────────────────── -->
+  <div class="mt-12 text-center">
+    <a href="index.html" class="inline-block px-8 py-4 bg-primary-500 text-ink-900 rounded-full font-bold hover:bg-white transition">
+      ← Volver al studio
+    </a>
+  </div>
+
+  <p class="text-center mt-8 text-sm text-ink-600/70">
+    Plan 90 días · Jorge Aguirre Studio · Generado con las 12 skills propias
+  </p>
+
+</div>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

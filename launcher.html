@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-Skills Pro · Launcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3;
+    --bg-card: #ffffff;
+    --bg-hover: #f4f0e6;
+    --border: #e8e3d8;
+    --text: #2a2a2a;
+    --text-muted: #6b6b6b;
+    --primary: #7a9e7a;
+    --primary-hover: #6b8b6b;
+    --accent: #c8a882;
+    --success: #7a9e7a;
+    --font: 'Inter', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  [data-theme="dark"] {
+    --bg: #1a1a1a;
+    --bg-card: #2a2a2a;
+    --bg-hover: #3d3d3d;
+    --border: #4a4a4a;
+    --text: #faf8f3;
+    --text-muted: #a0a0a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+
+  /* HEADER */
+  header { margin-bottom: 32px; }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: white;
+  }
+  .brand h1 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .brand p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover {
+    background: var(--bg-hover);
+    border-color: var(--primary);
+  }
+  .btn.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn.primary:hover { background: var(--primary-hover); }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 32px 0;
+  }
+  .hero h2 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text), var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* SEARCH + FILTERS */
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .search {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+  .search input {
+    width: 100%;
+    padding: 12px 16px 12px 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.15s;
+  }
+  .search input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  .search::before {
+    content: "🔍";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+  }
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text-muted);
+  }
+  .chip:hover {
+    border-color: var(--primary);
+    color: var(--text);
+  }
+  .chip.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: all 0.2s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+  }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .card-cat {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .card-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 10px;
+    padding: 3px 7px;
+    background: var(--bg);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .card-actions .btn { flex: 1; padding: 9px; font-size: 12px; }
+
+  /* MODAL */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .modal h3 { font-size: 22px; font-weight: 700; }
+  .modal-close {
+    margin-left: auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .modal-section { margin-bottom: 18px; }
+  .modal-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .prompt-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    white-space: pre-wrap;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+  }
+  .prompt-box:hover { border-color: var(--primary); }
+  .prompt-box::after {
+    content: "📋 Click to copy";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--bg-card);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: var(--font);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .prompt-box:hover::after { opacity: 1; }
+  .copy-toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--success);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 200;
+    transition: transform 0.3s;
+  }
+  .copy-toast.show { transform: translateX(-50%) translateY(0); }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .modal-grid .btn { padding: 12px; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 60px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero h2 { font-size: 32px; }
+    .grid { grid-template-columns: 1fr; }
+    .modal-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="logo">12</div>
+        <div>
+          <h1>12-Skills Pro</h1>
+          <p>Tu studio completo dentro de Claude Code</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="toggleLang()" id="langBtn">🇬🇧 EN</button>
+        <button class="btn" onclick="toggleTheme()">☀️</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h2 id="heroTitle">12 expertos dentro de Claude</h2>
+      <p id="heroDesc">Activa la skill que necesitas y construye lo siguiente: marca, MVP, landing, embudo, deck, SaaS, automatización, SEO, crecimiento... Todo profesional, bilingüe, ejecutable.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <input type="text" id="searchInput" placeholder="Busca por nombre, descripción o etiqueta..." oninput="filterCards()">
+      </div>
+      <div class="filters" id="filters">
+        <span class="chip active" data-cat="all">Todas</span>
+        <span class="chip" data-cat="ai">AI</span>
+        <span class="chip" data-cat="product">Producto</span>
+        <span class="chip" data-cat="design">Diseño</span>
+        <span class="chip" data-cat="research">Research</span>
+        <span class="chip" data-cat="marketing">Marketing</span>
+        <span class="chip" data-cat="engineering">Engineering</span>
+        <span class="chip" data-cat="growth">Growth</span>
+        <span class="chip" data-cat="fundraising">Fundraising</span>
+        <span class="chip" data-cat="automation">Automation</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <p>12-Skills Pro v1.0 · By Jorge Aguirre · <a href="mailto:Aguirre_coslada@hotmail.com">Aguirre_coslada@hotmail.com</a></p>
+    <p style="margin-top: 8px; font-size: 12px;">Instalado en <code style="font-family: var(--mono);">~/.claude/plugins/</code> · 12 skills · Bilingüe ES + EN</p>
+  </footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="card-icon" id="modalIcon" style="background: linear-gradient(135deg, var(--primary), var(--accent));"></div>
+      <div>
+        <h3 id="modalTitle"></h3>
+        <div class="card-cat" id="modalCat"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-label" id="lbDesc">Descripción</div>
+      <p id="modalDesc" style="color: var(--text-muted); font-size: 15px;"></p>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-label" id="lbPrompt">Prompt para activar (click para copiar)</div>
+      <div class="prompt-box" id="modalPrompt" onclick="copyPrompt()"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-label" id="lbTriggers">Triggers que la activan</div>
+      <div class="card-tags" id="modalTriggers"></div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-label" id="lbFiles">Archivos incluidos</div>
+      <code id="modalPath" style="display: block; padding: 10px; background: var(--bg); border-radius: 8px; font-size: 12px; color: var(--text-muted); word-break: break-all;"></code>
+    </div>
+
+    <div class="modal-grid">
+      <button class="btn primary" onclick="copyPrompt()">📋 Copiar prompt</button>
+      <button class="btn" onclick="openClaudeCode()">🚀 Abrir Claude Code</button>
+    </div>
+  </div>
+</div>
+
+<div class="copy-toast" id="toast">✓ Copiado al portapapeles</div>
+
+<script>
+const SKILLS = [
+  {
+    id: 'ai-agent-builder',
+    icon: '🤖',
+    color: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+    cat: 'ai',
+    catLabel: 'AI · Agents',
+    name: { es: 'AI Agent Builder', en: 'AI Agent Builder' },
+    desc: {
+      es: 'Construye agentes IA de producción con tool use, RAG, memoria, guardrails, evals y deploy. Anthropic SDK + Vercel AI SDK + Supabase.',
+      en: 'Build production AI agents with tool use, RAG, memory, guardrails, evals and deploy. Anthropic SDK + Vercel AI SDK + Supabase.'
+    },
+    prompt: {
+      es: 'Activa la skill ai-agent-builder. Quiero construir un agente IA para [DESCRIBE TU CASO: ej "atención al cliente de mi SaaS de email marketing"]. Empieza por la Fase 1 (Definición del agente) haciéndome las preguntas del checklist.',
+      en: 'Activate the ai-agent-builder skill. I want to build an AI agent for [DESCRIBE YOUR CASE: e.g. "customer support for my email marketing SaaS"]. Start with Phase 1 (Agent definition) asking me the checklist questions.'
+    },
+    triggers: ['crear agente IA', 'build AI agent', 'RAG', 'tool use', 'chatbot inteligente', 'Claude con tools'],
+    files: 19
+  },
+  {
+    id: 'automation-forge',
+    icon: '⚡',
+    color: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+    cat: 'automation',
+    catLabel: 'Automation',
+    name: { es: 'Automation Forge', en: 'Automation Forge' },
+    desc: {
+      es: 'Automatizaciones en n8n, Make, Zapier o código que sobreviven en producción. ROI calculator + error handling + idempotency.',
+      en: 'Automations in n8n, Make, Zapier or code that survive production. ROI calculator + error handling + idempotency.'
+    },
+    prompt: {
+      es: 'Activa la skill automation-forge. Quiero automatizar [DESCRIBE PROCESO: ej "enviar leads de Typeform a HubSpot enriquecidos con Clearbit"]. Empieza calculando ROI y luego diseña el flujo.',
+      en: 'Activate the automation-forge skill. I want to automate [DESCRIBE PROCESS: e.g. "send Typeform leads to HubSpot enriched with Clearbit"]. Start by calculating ROI then design the flow.'
+    },
+    triggers: ['automatizar', 'connect apps', 'n8n', 'Zapier', 'Make', 'webhook'],
+    files: 12
+  },
+  {
+    id: 'brand-identity-lab',
+    icon: '🎨',
+    color: 'linear-gradient(135deg, #ec4899, #8b5cf6)',
+    cat: 'design',
+    catLabel: 'Design · Branding',
+    name: { es: 'Brand Identity Lab', en: 'Brand Identity Lab' },
+    desc: {
+      es: 'Identidad de marca completa desde el posicionamiento. Naming + tono + paleta WCAG + tipografía + tokens CSS + Tailwind config.',
+      en: 'Complete brand identity from positioning. Naming + tone + WCAG palette + typography + CSS tokens + Tailwind config.'
+    },
+    prompt: {
+      es: 'Activa la skill brand-identity-lab. Estoy lanzando [DESCRIBE PROYECTO: ej "una herramienta SaaS para coaches que quieren vender cursos con IA"]. Empieza por el posicionamiento (Fase 1) y la matriz.',
+      en: 'Activate the brand-identity-lab skill. I am launching [DESCRIBE PROJECT: e.g. "a SaaS tool for coaches who sell AI-powered courses"]. Start with positioning (Phase 1) and the matrix.'
+    },
+    triggers: ['branding', 'naming', 'identidad visual', 'tono de voz', 'design tokens'],
+    files: 10
+  },
+  {
+    id: 'customer-voice',
+    icon: '🎤',
+    color: 'linear-gradient(135deg, #10b981, #06b6d4)',
+    cat: 'research',
+    catLabel: 'Research · Discovery',
+    name: { es: 'Customer Voice', en: 'Customer Voice' },
+    desc: {
+      es: 'Investigación de cliente real: Mom Test, Jobs To Be Done, personas data-driven, review mining sin entrevistas.',
+      en: 'Real customer research: Mom Test, Jobs To Be Done, data-driven personas, review mining without interviews.'
+    },
+    prompt: {
+      es: 'Activa la skill customer-voice. Quiero investigar a fondo a mi cliente ideal: [DESCRIBE PERFIL: ej "founders SaaS pre-PMF con <$10k MRR"]. Empieza por las hipótesis falsables y el script de entrevista Mom Test.',
+      en: 'Activate the customer-voice skill. I want to deeply research my ideal customer: [DESCRIBE PROFILE: e.g. "pre-PMF SaaS founders with <$10k MRR"]. Start with falsifiable hypotheses and the Mom Test interview script.'
+    },
+    triggers: ['investigar cliente', 'buyer persona', 'JTBD', 'Mom Test', 'validar idea'],
+    files: 10
+  },
+  {
+    id: 'funnel-copy-architect',
+    icon: '✍️',
+    color: 'linear-gradient(135deg, #f97316, #eab308)',
+    cat: 'marketing',
+    catLabel: 'Marketing · Copywriting',
+    name: { es: 'Funnel Copy Architect', en: 'Funnel Copy Architect' },
+    desc: {
+      es: 'Embudos de venta completos con copywriting probado: AIDA, PAS, StoryBrand, BAB. VSLs, secuencias email, sales pages.',
+      en: 'Complete sales funnels with proven copy: AIDA, PAS, StoryBrand, BAB. VSLs, email sequences, sales pages.'
+    },
+    prompt: {
+      es: 'Activa la skill funnel-copy-architect. Necesito un funnel de ventas para [DESCRIBE OFERTA: ej "curso de IA para freelancers de $497"]. Sugiéreme cuál de los 3 funnels maestros encaja y empieza con headline + secuencia.',
+      en: 'Activate the funnel-copy-architect skill. I need a sales funnel for [DESCRIBE OFFER: e.g. "$497 AI course for freelancers"]. Suggest which of the 3 master funnels fits and start with headline + sequence.'
+    },
+    triggers: ['funnel de ventas', 'sales funnel', 'VSL', 'email sequence', 'copywriting'],
+    files: 7
+  },
+  {
+    id: 'landing-page-pro',
+    icon: '🌐',
+    color: 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+    cat: 'marketing',
+    catLabel: 'Marketing · Web',
+    name: { es: 'Landing Page Pro', en: 'Landing Page Pro' },
+    desc: {
+      es: 'Landing pages de alta conversión: HTML + Tailwind, CRO probado, mobile-first, deploy en Vercel en 1 minuto.',
+      en: 'High-converting landing pages: HTML + Tailwind, proven CRO, mobile-first, deploy to Vercel in 1 minute.'
+    },
+    prompt: {
+      es: 'Activa la skill landing-page-pro. Quiero una landing para [DESCRIBE PRODUCTO + CTA: ej "captar leads para mi curso de IA con descarga gratis de PDF"]. Empieza por las 5 preguntas de descubrimiento.',
+      en: 'Activate the landing-page-pro skill. I want a landing for [DESCRIBE PRODUCT + CTA: e.g. "capture leads for my AI course with free PDF download"]. Start with the 5 discovery questions.'
+    },
+    triggers: ['landing page', 'página de captación', 'web de producto', 'validar idea'],
+    files: 6
+  },
+  {
+    id: 'mvp-blueprint',
+    icon: '🚀',
+    color: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+    cat: 'product',
+    catLabel: 'Product · MVP',
+    name: { es: 'MVP Blueprint', en: 'MVP Blueprint' },
+    desc: {
+      es: 'MVP lanzable en 7 días. Moscow brutal, decisión de stack, roadmap día a día, scaffolding completo.',
+      en: 'Launchable MVP in 7 days. Brutal Moscow, stack decision, day-by-day roadmap, full scaffolding.'
+    },
+    prompt: {
+      es: 'Activa la skill mvp-blueprint. Tengo una idea: [DESCRIBE IDEA: ej "plataforma para que coaches vendan cursos con IA personalizada"]. Empieza por el Interrogatorio de scope (Fase 1) y la tabla Moscow brutal.',
+      en: 'Activate the mvp-blueprint skill. I have an idea: [DESCRIBE IDEA: e.g. "platform for coaches to sell AI-personalized courses"]. Start with the Scope interrogation (Phase 1) and the brutal Moscow table.'
+    },
+    triggers: ['MVP', 'validar idea', 'lanzar rápido', 'minimum viable product'],
+    files: 8
+  },
+  {
+    id: 'pitch-deck-master',
+    icon: '📊',
+    color: 'linear-gradient(135deg, #ef4444, #f59e0b)',
+    cat: 'fundraising',
+    catLabel: 'Fundraising',
+    name: { es: 'Pitch Deck Master', en: 'Pitch Deck Master' },
+    desc: {
+      es: 'Decks YC/Sequoia que cierran rondas. 11 slides + narrativa + red flags VC. Versión email (DocSend) + live pitch.',
+      en: 'YC/Sequoia decks that close rounds. 11 slides + narrative + VC red flags. Email (DocSend) + live pitch versions.'
+    },
+    prompt: {
+      es: 'Activa la skill pitch-deck-master. Estoy levantando [DESCRIBE RONDA: ej "$1.5M pre-seed para mi SaaS de AI agents"]. Pregúntame por la tracción y empieza por la estructura de 11 slides.',
+      en: 'Activate the pitch-deck-master skill. I am raising [DESCRIBE ROUND: e.g. "$1.5M pre-seed for my AI agents SaaS"]. Ask me about traction and start with the 11-slide structure.'
+    },
+    triggers: ['pitch deck', 'investor deck', 'levantar capital', 'demo day'],
+    files: 6
+  },
+  {
+    id: 'saas-starter-kit',
+    icon: '🛠️',
+    color: 'linear-gradient(135deg, #3b82f6, #6366f1)',
+    cat: 'engineering',
+    catLabel: 'Engineering · SaaS',
+    name: { es: 'SaaS Starter Kit', en: 'SaaS Starter Kit' },
+    desc: {
+      es: 'SaaS funcional en una sesión: Next.js 14 + Supabase + Stripe + Resend + Vercel. Auth, subscriptions, webhooks, RLS.',
+      en: 'Functional SaaS in one session: Next.js 14 + Supabase + Stripe + Resend + Vercel. Auth, subscriptions, webhooks, RLS.'
+    },
+    prompt: {
+      es: 'Activa la skill saas-starter-kit. Quiero un SaaS con suscripción para [DESCRIBE: ej "agendar reuniones con IA, 3 planes desde $29/mo"]. Empieza por las 5 preguntas de descubrimiento.',
+      en: 'Activate the saas-starter-kit skill. I want a subscription SaaS for [DESCRIBE: e.g. "AI meeting scheduling, 3 plans from $29/mo"]. Start with the 5 discovery questions.'
+    },
+    triggers: ['SaaS', 'app con login y pagos', 'Stripe subscription', 'boilerplate'],
+    files: 8
+  },
+  {
+    id: 'seo-content-machine',
+    icon: '📝',
+    color: 'linear-gradient(135deg, #10b981, #14b8a6)',
+    cat: 'marketing',
+    catLabel: 'Marketing · SEO',
+    name: { es: 'SEO Content Machine', en: 'SEO Content Machine' },
+    desc: {
+      es: 'Contenido SEO que rankea Y convierte. Clusters topicales, briefs, artículos largos, schema markup, calendario editorial.',
+      en: 'SEO content that ranks AND converts. Topic clusters, briefs, long-form articles, schema markup, editorial calendar.'
+    },
+    prompt: {
+      es: 'Activa la skill seo-content-machine. Mi nicho es [DESCRIBE]: ej "email marketing para ecommerce con Shopify". Empieza por el cluster topical (pillar + 10 clusters) y el plan editorial.',
+      en: 'Activate the seo-content-machine skill. My niche is [DESCRIBE]: e.g. "email marketing for Shopify ecommerce". Start with the topic cluster (pillar + 10 clusters) and editorial plan.'
+    },
+    triggers: ['SEO content', 'blog post', 'rankear Google', 'topic cluster', 'pillar'],
+    files: 6
+  },
+  {
+    id: 'ship-it',
+    icon: '🚢',
+    color: 'linear-gradient(135deg, #14b8a6, #06b6d4)',
+    cat: 'engineering',
+    catLabel: 'Engineering · Deploy',
+    name: { es: 'Ship It', en: 'Ship It' },
+    desc: {
+      es: 'Del localhost a usuarios reales. 10 bloques: hosting, DB, DNS, email, analytics, monitoring, CI/CD, seguridad, legales, launch.',
+      en: 'From localhost to real users. 10 blocks: hosting, DB, DNS, email, analytics, monitoring, CI/CD, security, legal, launch.'
+    },
+    prompt: {
+      es: 'Activa la skill ship-it. Tengo [DESCRIBE PROYECTO: ej "Next.js app con Supabase, listo en localhost"]. Quiero llevarlo a producción esta semana. Recorre los 10 bloques del checklist.',
+      en: 'Activate the ship-it skill. I have [DESCRIBE PROJECT: e.g. "Next.js app with Supabase, ready in localhost"]. I want to ship it to production this week. Go through the 10 checklist blocks.'
+    },
+    triggers: ['deploy', 'subir a producción', 'launch', 'Vercel', 'DNS'],
+    files: 7
+  },
+  {
+    id: 'viral-growth-lab',
+    icon: '📈',
+    color: 'linear-gradient(135deg, #d946ef, #ec4899)',
+    cat: 'growth',
+    catLabel: 'Growth · Retention',
+    name: { es: 'Viral Growth Lab', en: 'Viral Growth Lab' },
+    desc: {
+      es: 'Loops de crecimiento que componen, no hacks. 7 tipos de loops, K-factor, north star, playbooks por stage, ICE experiments.',
+      en: 'Growth loops that compound, not hacks. 7 loop types, K-factor, north star, stage playbooks, ICE experiments.'
+    },
+    prompt: {
+      es: 'Activa la skill viral-growth-lab. Mi producto es [DESCRIBE + stage actual: ej "SaaS B2B con 500 users y $5k MRR"]. Pregúntame las 6 preguntas para identificar qué loop principal me conviene.',
+      en: 'Activate the viral-growth-lab skill. My product is [DESCRIBE + current stage: e.g. "B2B SaaS with 500 users and $5k MRR"]. Ask me the 6 questions to identify my main loop.'
+    },
+    triggers: ['growth', 'viral', 'referrals', 'PLG', 'K-factor', 'north star'],
+    files: 6
+  }
+];
+
+let lang = 'es';
+let activeCat = 'all';
+let currentSkill = null;
+
+function render() {
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('searchInput').value.toLowerCase();
+
+  const filtered = SKILLS.filter(s => {
+    if (activeCat !== 'all' && s.cat !== activeCat) return false;
+    if (search && !(`${s.name[lang]} ${s.desc[lang]} ${s.triggers.join(' ')}`.toLowerCase().includes(search))) return false;
+    return true;
+  });
+
+  grid.innerHTML = filtered.map(s => `
+    <div class="card" onclick="openModal('${s.id}')">
+      <div class="card-head">
+        <div class="card-icon" style="background: ${s.color};">${s.icon}</div>
+        <div>
+          <div class="card-title">${s.name[lang]}</div>
+          <div class="card-cat">${s.catLabel}</div>
+        </div>
+      </div>
+      <p class="card-desc">${s.desc[lang]}</p>
+      <div class="card-tags">
+        ${s.triggers.slice(0,3).map(t => `<span class="tag">${t}</span>`).join('')}
+      </div>
+      <div class="card-actions">
+        <button class="btn primary" onclick="event.stopPropagation(); copyPromptOf('${s.id}')">📋 ${lang==='es'?'Copiar prompt':'Copy prompt'}</button>
+        <button class="btn" onclick="event.stopPropagation(); openModal('${s.id}')">${lang==='es'?'Detalles':'Details'}</button>
+      </div>
+    </div>
+  `).join('');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-muted);">${lang==='es'?'No hay skills que coincidan':'No matching skills'}</p>`;
+  }
+}
+
+function openModal(id) {
+  const s = SKILLS.find(x => x.id === id);
+  currentSkill = s;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('modalIcon').textContent = s.icon;
+  document.getElementById('modalIcon').style.background = s.color;
+  document.getElementById('modalTitle').textContent = s.name[lang];
+  document.getElementById('modalCat').textContent = s.catLabel;
+  document.getElementById('modalDesc').textContent = s.desc[lang];
+  document.getElementById('modalPrompt').textContent = s.prompt[lang];
+  document.getElementById('modalTriggers').innerHTML = s.triggers.map(t => `<span class="tag">${t}</span>`).join('');
+  document.getElementById('modalPath').textContent = `~/.claude/plugins/${s.id}/  ·  ${s.files} archivos`;
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  currentSkill = null;
+}
+
+function copyPromptOf(id) {
+  const s = SKILLS.find(x => x.id === id);
+  navigator.clipboard.writeText(s.prompt[lang]);
+  toast();
+}
+
+function copyPrompt() {
+  if (!currentSkill) return;
+  navigator.clipboard.writeText(currentSkill.prompt[lang]);
+  toast();
+}
+
+function toast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function openClaudeCode() {
+  // Try to open the Claude Code app via custom URL scheme
+  try {
+    window.location.href = 'claude-code://';
+  } catch (e) {}
+  toast();
+  document.getElementById('toast').textContent = lang==='es' ? '✓ Pega el prompt en Claude Code' : '✓ Paste the prompt in Claude Code';
+}
+
+function filterCards() { render(); }
+
+function toggleLang() {
+  lang = lang === 'es' ? 'en' : 'es';
+  document.getElementById('langBtn').textContent = lang === 'es' ? '🇬🇧 EN' : '🇪🇸 ES';
+  document.documentElement.lang = lang;
+  document.getElementById('heroTitle').textContent = lang === 'es' ? '12 expertos dentro de Claude' : '12 experts inside Claude';
+  document.getElementById('heroDesc').textContent = lang === 'es'
+    ? 'Activa la skill que necesitas y construye lo siguiente: marca, MVP, landing, embudo, deck, SaaS, automatización, SEO, crecimiento... Todo profesional, bilingüe, ejecutable.'
+    : 'Activate the skill you need and build what comes next: brand, MVP, landing, funnel, deck, SaaS, automation, SEO, growth... All professional, bilingual, executable.';
+  document.getElementById('searchInput').placeholder = lang === 'es' ? 'Busca por nombre, descripción o etiqueta...' : 'Search by name, description or tag...';
+  document.getElementById('lbDesc').textContent = lang === 'es' ? 'Descripción' : 'Description';
+  document.getElementById('lbPrompt').textContent = lang === 'es' ? 'Prompt para activar (click para copiar)' : 'Prompt to activate (click to copy)';
+  document.getElementById('lbTriggers').textContent = lang === 'es' ? 'Triggers que la activan' : 'Triggers that activate it';
+  document.getElementById('lbFiles').textContent = lang === 'es' ? 'Archivos incluidos' : 'Files included';
+  render();
+  if (currentSkill) openModal(currentSkill.id);
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === 'light' ? 'dark' : 'light';
+}
+
+document.getElementById('filters').addEventListener('click', e => {
+  if (!e.target.classList.contains('chip')) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  activeCat = e.target.dataset.cat;
+  render();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+render();
+</script>
+
+</body>
+</html>

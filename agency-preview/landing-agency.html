@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jorge Aguirre · Studio · Lanzo tu negocio digital en días, no meses</title>
+<meta name="description" content="Studio personal: tu landing en 48h, tu MVP en 7 días, tu pitch deck en 3 días. Productized services para founders que quieren velocidad.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:wght@600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          primary: { 100: '#e8efe8', 300: '#a8c0a8', 500: '#7a9e7a', 600: '#6b8b6b', 700: '#5a7a5a' },
+          accent: { 100: '#f4ead8', 500: '#c8a882', 600: '#b09068', 700: '#947550' },
+          ink: { 50: '#faf8f3', 100: '#f4f0e6', 200: '#e8e3d8', 600: '#6b6b6b', 800: '#3d3d3d', 900: '#2a2a2a', 950: '#1a1a1a' }
+        },
+        fontFamily: {
+          sans: ['Inter', 'system-ui'],
+          display: ['Fraunces', 'serif'],
+          mono: ['JetBrains Mono']
+        }
+      }
+    }
+  };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+  body { background: #faf8f3; color: #2a2a2a; font-family: 'Inter', sans-serif; }
+  .display { font-family: 'Fraunces', serif; font-weight: 800; letter-spacing: -0.04em; }
+  .noise {
+    background-image: radial-gradient(circle at 20% 50%, rgba(122, 158, 122, 0.06) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(200, 168, 130, 0.05) 0%, transparent 50%);
+  }
+  .package-card {
+    transition: all 0.3s;
+    position: relative;
+  }
+  .package-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+  }
+  .marquee {
+    animation: scroll 25s linear infinite;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .accent-line {
+    background: linear-gradient(90deg, transparent, #10b981, transparent);
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ─── NAV ───────────────────────────────── -->
+<nav class="border-b border-black/10 bg-white/90 backdrop-blur sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-ink-900 flex items-center justify-center">
+        <span class="display text-white text-xl">J</span>
+      </div>
+      <div>
+        <p class="font-bold leading-tight">Jorge Aguirre</p>
+        <p class="text-xs text-ink-900/60">Studio · founder partner</p>
+      </div>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-900/70">
+      <a href="#services" class="hover:text-ink-900">Servicios</a>
+      <a href="#process" class="hover:text-ink-900">Proceso</a>
+      <a href="#work" class="hover:text-ink-900">Trabajo</a>
+      <a href="#faq" class="hover:text-ink-900">FAQ</a>
+    </div>
+    <a href="#book" class="bg-ink-900 text-white px-5 py-2.5 rounded-full font-semibold text-sm hover:bg-primary-600 transition">
+      Reservar call
+    </a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────── -->
+<section class="noise pt-20 pb-32 relative overflow-hidden">
+  <!-- AI Neural Network Background -->
+  <canvas data-ai-bg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 0;"></canvas>
+
+  <div class="max-w-5xl mx-auto px-6 text-center relative" style="z-index: 1;">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/30 mb-8">
+      <span class="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
+      <span class="text-xs font-semibold text-primary-700">Disponible · 2 slots este mes</span>
+    </div>
+
+    <h1 class="display text-6xl md:text-8xl leading-[0.95] mb-6">
+      Lanzo tu negocio<br>
+      <span class="italic text-primary-600">en días</span>,<br>
+      no en meses.
+    </h1>
+
+    <p class="text-xl md:text-2xl text-ink-900/60 max-w-3xl mx-auto mb-10 leading-relaxed">
+      Studio personal para founders que quieren velocidad real.
+      Landing en 48h, MVP en 7 días, pitch deck en 3.
+      <span class="text-ink-900 font-medium">Precio cerrado. Plazo cerrado. Sin sustos.</span>
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mb-12">
+      <a href="#book" class="bg-ink-900 text-white px-8 py-4 rounded-full font-bold hover:bg-primary-600 transition shadow-2xl">
+        Reservar discovery call →
+      </a>
+      <a href="#services" class="border-2 border-ink-900 px-8 py-4 rounded-full font-bold hover:bg-ink-900 hover:text-white transition">
+        Ver los 5 paquetes
+      </a>
+    </div>
+
+    <div class="flex justify-center gap-8 text-sm text-ink-900/60">
+      <div class="flex items-center gap-2">
+        <i data-lucide="check-circle" class="w-4 h-4 text-primary-600"></i>
+        Garantía resultado
+      </div>
+      <div class="flex items-center gap-2">
+        <i data-lucide="zap" class="w-4 h-4 text-primary-600"></i>
+        Entrega en días
+      </div>
+      <div class="flex items-center gap-2">
+        <i data-lucide="lock" class="w-4 h-4 text-primary-600"></i>
+        Precio cerrado
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MARQUEE ─────────────────────────── -->
+<section class="py-8 border-y border-black/10 bg-white overflow-hidden">
+  <div class="marquee flex gap-12 whitespace-nowrap text-2xl display text-ink-900/30">
+    <span>Founders B2B</span><span>·</span>
+    <span>SaaS early-stage</span><span>·</span>
+    <span>Indie hackers</span><span>·</span>
+    <span>Agencias pequeñas</span><span>·</span>
+    <span>Consultores</span><span>·</span>
+    <span>D2C brands</span><span>·</span>
+    <span>Founders B2B</span><span>·</span>
+    <span>SaaS early-stage</span><span>·</span>
+    <span>Indie hackers</span><span>·</span>
+    <span>Agencias pequeñas</span><span>·</span>
+  </div>
+</section>
+
+<!-- ─── PROBLEMA / SOLUCION ─────────────── -->
+<section class="py-24">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-start">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-ink-900/40 font-semibold mb-3">El problema</p>
+        <h2 class="display text-4xl md:text-5xl mb-6">El tiempo entre la idea<br>y el primer cliente<br>está matando tu negocio.</h2>
+        <div class="space-y-3 text-ink-900/70">
+          <p class="flex gap-3"><span class="text-red-500">✗</span> Agencias caras: €5-15k y 6 semanas para una landing.</p>
+          <p class="flex gap-3"><span class="text-red-500">✗</span> Freelancers baratos: 3 semanas de iteraciones eternas.</p>
+          <p class="flex gap-3"><span class="text-red-500">✗</span> "Yo lo hago": pierdes 200h aprendiendo lo que un experto hace en 2.</p>
+        </div>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-widest text-primary-700 font-semibold mb-3">Cómo lo resuelvo</p>
+        <h2 class="display text-4xl md:text-5xl mb-6">Te doy tu output<br>en días con un<br><span class="italic text-primary-600">stack potenciado por IA</span>.</h2>
+        <div class="space-y-3 text-ink-900/70">
+          <p class="flex gap-3"><span class="text-primary-600">✓</span> Tengo 12 expertos verticales en mi stack (uno por área crítica).</p>
+          <p class="flex gap-3"><span class="text-primary-600">✓</span> Frameworks probados + IA + ejecución senior = velocidad imposible.</p>
+          <p class="flex gap-3"><span class="text-primary-600">✓</span> Tú no pagas tiempo. Pagas resultado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICIOS ─────────────────────── -->
+<section id="services" class="py-24 bg-ink-900 text-white">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="text-xs uppercase tracking-widest text-primary-500 font-semibold mb-3">Los 5 paquetes</p>
+      <h2 class="display text-5xl md:text-7xl mb-4">Elige · paga · recibe.</h2>
+      <p class="text-xl text-white/60 max-w-2xl mx-auto">Sin estimaciones eternas. Cada paquete tiene precio cerrado y plazo cerrado.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Paquete 1: Landing 48h -->
+      <div class="package-card bg-white text-ink-900 rounded-3xl p-7 flex flex-col">
+        <div class="flex justify-between items-start mb-4">
+          <span class="px-3 py-1 rounded-full bg-primary-500/20 text-primary-700 text-xs font-bold uppercase tracking-wider">El más vendido</span>
+          <span class="text-xs text-ink-900/40">#1</span>
+        </div>
+        <h3 class="display text-3xl mb-2">Landing en 48h</h3>
+        <p class="text-ink-900/60 text-sm mb-5">Página de conversión lista para captar leads o vender. HTML + Tailwind, deploy en Vercel, dominio conectado.</p>
+        <ul class="space-y-2 text-sm mb-6 flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Copywriting persuasivo (PAS/AIDA)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Diseño moderno + responsive</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Form/CTA conectado (Stripe, Calendly, Typeform)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Deploy + dominio en Vercel</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Analytics Plausible</li>
+        </ul>
+        <div class="border-t border-ink-900/10 pt-5">
+          <p class="display text-4xl mb-1">€497</p>
+          <p class="text-xs text-ink-900/40 mb-4">Entrega en 48h · Sin IVA</p>
+          <a href="#book" class="block text-center py-3 bg-ink-900 text-white rounded-full font-semibold hover:bg-primary-600 transition">Reservar →</a>
+        </div>
+      </div>
+
+      <!-- Paquete 2: Brand + Landing -->
+      <div class="package-card bg-white text-ink-900 rounded-3xl p-7 flex flex-col">
+        <div class="flex justify-between items-start mb-4">
+          <span class="px-3 py-1 rounded-full bg-accent-500/20 text-accent-500 text-xs font-bold uppercase tracking-wider">Top conversión</span>
+          <span class="text-xs text-ink-900/40">#2</span>
+        </div>
+        <h3 class="display text-3xl mb-2">Brand + Landing</h3>
+        <p class="text-ink-900/60 text-sm mb-5">Identidad de marca completa + landing que la materialice. Para founders que lanzan.</p>
+        <ul class="space-y-2 text-sm mb-6 flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Posicionamiento + naming (12 nombres)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Paleta + tipografía + tokens CSS</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Brandbook en Markdown</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Landing con tu nueva marca aplicada</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Deploy + dominio</li>
+        </ul>
+        <div class="border-t border-ink-900/10 pt-5">
+          <p class="display text-4xl mb-1">€1.497</p>
+          <p class="text-xs text-ink-900/40 mb-4">Entrega en 5 días · Sin IVA</p>
+          <a href="#book" class="block text-center py-3 bg-ink-900 text-white rounded-full font-semibold hover:bg-primary-600 transition">Reservar →</a>
+        </div>
+      </div>
+
+      <!-- Paquete 3: MVP SaaS -->
+      <div class="package-card bg-primary-500 text-white rounded-3xl p-7 flex flex-col relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-ink-900 text-primary-500 text-xs font-bold px-3 py-1 rounded-full">🚀 PREMIUM</span>
+        <div class="flex justify-between items-start mb-4">
+          <span class="px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider">Mayor ticket</span>
+          <span class="text-xs text-white/60">#3</span>
+        </div>
+        <h3 class="display text-3xl mb-2">MVP SaaS en 7 días</h3>
+        <p class="text-white/80 text-sm mb-5">Tu SaaS funcionando: auth, base de datos, pagos Stripe, email transaccional. En producción.</p>
+        <ul class="space-y-2 text-sm mb-6 flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>Scoping (Moscow brutal) day 1</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>Next.js 14 + Supabase + Stripe</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>Suscripción con Customer Portal</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>Emails (Resend) + analytics</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>Deploy producción + dominio + SSL</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5"></i>Repo GitHub + docs</li>
+        </ul>
+        <div class="border-t border-white/20 pt-5">
+          <p class="display text-4xl mb-1">€2.997</p>
+          <p class="text-xs text-white/70 mb-4">Entrega en 7 días · Sin IVA</p>
+          <a href="#book" class="block text-center py-3 bg-white text-primary-700 rounded-full font-semibold hover:bg-ink-900 hover:text-white transition">Reservar →</a>
+        </div>
+      </div>
+
+      <!-- Paquete 4: Pitch Deck -->
+      <div class="package-card bg-white text-ink-900 rounded-3xl p-7 flex flex-col">
+        <div class="flex justify-between items-start mb-4">
+          <span class="px-3 py-1 rounded-full bg-ink-900/10 text-ink-900 text-xs font-bold uppercase tracking-wider">Fundraising</span>
+          <span class="text-xs text-ink-900/40">#4</span>
+        </div>
+        <h3 class="display text-3xl mb-2">Pitch Deck Inversores</h3>
+        <p class="text-ink-900/60 text-sm mb-5">11 slides estilo YC/Sequoia + narrativa + notas del orador. Para cerrar tu ronda.</p>
+        <ul class="space-y-2 text-sm mb-6 flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>11 slides en orden YC/Sequoia</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Narrativa + titulares ganadores</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>TAM bottom-up defendible</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Notas orador para cada slide</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Versión email (DocSend) + live</li>
+        </ul>
+        <div class="border-t border-ink-900/10 pt-5">
+          <p class="display text-4xl mb-1">€1.297</p>
+          <p class="text-xs text-ink-900/40 mb-4">Entrega en 3 días · Sin IVA</p>
+          <a href="#book" class="block text-center py-3 bg-ink-900 text-white rounded-full font-semibold hover:bg-primary-600 transition">Reservar →</a>
+        </div>
+      </div>
+
+      <!-- Paquete 5: Funnel completo -->
+      <div class="package-card bg-white text-ink-900 rounded-3xl p-7 flex flex-col">
+        <div class="flex justify-between items-start mb-4">
+          <span class="px-3 py-1 rounded-full bg-ink-900/10 text-ink-900 text-xs font-bold uppercase tracking-wider">Para vender</span>
+          <span class="text-xs text-ink-900/40">#5</span>
+        </div>
+        <h3 class="display text-3xl mb-2">Funnel completo</h3>
+        <p class="text-ink-900/60 text-sm mb-5">Landing + secuencia 7 emails + checkout + thank you page. Listo para escalar.</p>
+        <ul class="space-y-2 text-sm mb-6 flex-1">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Landing de ventas (16 secciones)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Secuencia 7 emails (welcome → urgencia)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Checkout optimizado + upsells</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Setup en tu ESP (ConvertKit/Beehiiv)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-primary-600 flex-shrink-0 mt-0.5"></i>Stripe Payment Links activos</li>
+        </ul>
+        <div class="border-t border-ink-900/10 pt-5">
+          <p class="display text-4xl mb-1">€2.497</p>
+          <p class="text-xs text-ink-900/40 mb-4">Entrega en 7 días · Sin IVA</p>
+          <a href="#book" class="block text-center py-3 bg-ink-900 text-white rounded-full font-semibold hover:bg-primary-600 transition">Reservar →</a>
+        </div>
+      </div>
+
+      <!-- Custom -->
+      <div class="package-card border-2 border-dashed border-white/30 rounded-3xl p-7 flex flex-col justify-center text-center text-white/80">
+        <i data-lucide="sparkles" class="w-8 h-8 mx-auto mb-3 text-accent-500"></i>
+        <h3 class="display text-3xl mb-2 text-white">¿Algo distinto?</h3>
+        <p class="text-sm mb-4">Combinación de skills, retainer mensual, white-label para tu agencia, o algo único.</p>
+        <a href="#book" class="text-primary-500 font-semibold hover:underline">Hablamos en una call →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROCESO ─────────────────────────── -->
+<section id="process" class="py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="text-xs uppercase tracking-widest text-ink-900/40 font-semibold mb-3">Cómo trabajo</p>
+      <h2 class="display text-5xl md:text-7xl">3 pasos. Sin sorpresas.</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="grid md:grid-cols-12 gap-6 items-center p-8 bg-ink-50 rounded-3xl">
+        <div class="md:col-span-2"><span class="display text-7xl text-primary-600">01</span></div>
+        <div class="md:col-span-7">
+          <h3 class="display text-3xl mb-2">Discovery call (30 min)</h3>
+          <p class="text-ink-900/70">Cuéntame qué quieres lanzar, contexto y deadline. Te digo si encajas (y en qué paquete) y qué necesitamos del kick-off. Si no encaja, te lo digo sin venderte humo.</p>
+        </div>
+        <div class="md:col-span-3 text-right">
+          <p class="text-sm text-ink-900/40 font-semibold">GRATIS · 30 MIN</p>
+          <a href="#book" class="text-primary-700 font-bold hover:underline">Reservar →</a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center p-8 bg-ink-50 rounded-3xl">
+        <div class="md:col-span-2"><span class="display text-7xl text-accent-500">02</span></div>
+        <div class="md:col-span-7">
+          <h3 class="display text-3xl mb-2">Pago + Kick-off</h3>
+          <p class="text-ink-900/70">Stripe Payment Link, factura automática. Te paso un Notion con onboarding: 5 preguntas + assets a recopilar. Cuando me lo devuelvas, empieza el reloj.</p>
+        </div>
+        <div class="md:col-span-3 text-right">
+          <p class="text-sm text-ink-900/40 font-semibold">PAGO 100% UPFRONT</p>
+          <p class="text-xs text-ink-900/40">Garantía 14 días</p>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 items-center p-8 bg-ink-50 rounded-3xl">
+        <div class="md:col-span-2"><span class="display text-7xl text-ink-900">03</span></div>
+        <div class="md:col-span-7">
+          <h3 class="display text-3xl mb-2">Entrega + 7 días soporte</h3>
+          <p class="text-ink-900/70">Recibes el output (Loom video walkthrough + deploy + acceso a repo/figma). 7 días de soporte para ajustes finos. Después, contrato cerrado limpio.</p>
+        </div>
+        <div class="md:col-span-3 text-right">
+          <p class="text-sm text-ink-900/40 font-semibold">+ 7 DÍAS SOPORTE</p>
+          <p class="text-xs text-ink-900/40">Loom walkthrough</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIOS (mock) ─────────────── -->
+<section id="work" class="py-24 bg-ink-50">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="text-xs uppercase tracking-widest text-ink-900/40 font-semibold mb-3">Lo que dicen</p>
+      <h2 class="display text-5xl md:text-7xl">5 founders. 5 resultados.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white p-7 rounded-3xl">
+        <div class="flex text-accent-500 mb-3">★★★★★</div>
+        <p class="display text-xl mb-6 leading-snug">"Pasamos de Excel a SaaS funcionando en 6 días. Cerramos 3 clientes en la semana del lanzamiento."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-primary-500 to-accent-500"></div>
+          <div>
+            <p class="font-bold text-sm">María R.</p>
+            <p class="text-xs text-ink-900/60">CEO · SaaS B2B Madrid</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white p-7 rounded-3xl">
+        <div class="flex text-accent-500 mb-3">★★★★★</div>
+        <p class="display text-xl mb-6 leading-snug">"Mi pitch deck cerró €450k. La narrativa que Jorge construyó fue la diferencia."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-purple-500 to-pink-500"></div>
+          <div>
+            <p class="font-bold text-sm">Carlos B.</p>
+            <p class="text-xs text-ink-900/60">Founder · FinTech BCN</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white p-7 rounded-3xl">
+        <div class="flex text-accent-500 mb-3">★★★★★</div>
+        <p class="display text-xl mb-6 leading-snug">"En 48h tenía landing live convirtiendo al 3.2%. Aún hoy es nuestra mejor página."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-gradient-to-br from-cyan-500 to-blue-500"></div>
+          <div>
+            <p class="font-bold text-sm">Andrea L.</p>
+            <p class="text-xs text-ink-900/60">Coach digital · LATAM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-ink-900/40 mt-12 italic">[Demo: testimonios mockup. Sustituye por reales tras cerrar primeros 3-5 clientes.]</p>
+  </div>
+</section>
+
+<!-- ─── FAQ ──────────────────────────── -->
+<section id="faq" class="py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="display text-5xl md:text-6xl text-center mb-16">FAQ</h2>
+    <div class="space-y-3" x-data="{ open: 1 }">
+      <div class="border-b border-ink-900/10 pb-4">
+        <button @click="open = open === 1 ? 0 : 1" class="w-full text-left py-3 flex justify-between items-center font-semibold">
+          <span>¿Por qué tan barato si las agencias cobran €5-15k?</span>
+          <i :class="open === 1 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 1" x-collapse class="pb-3 text-ink-900/70">Porque trabajo SOLO con stack potenciado por IA y frameworks probados. Las agencias cobran horas de junior + middleware + sales + management. Yo entrego al cliente directamente, con velocidad que una agencia tradicional no puede.</div>
+      </div>
+      <div class="border-b border-ink-900/10 pb-4">
+        <button @click="open = open === 2 ? 0 : 2" class="w-full text-left py-3 flex justify-between items-center font-semibold">
+          <span>¿Y si tu MVP no funciona o no me gusta?</span>
+          <i :class="open === 2 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 2" x-collapse class="pb-3 text-ink-900/70">Garantía 14 días: si el deliverable no cumple lo acordado en el kick-off, refactorizo. Si tras 2 iteraciones sigue sin gustar, refund parcial (50% si el trabajo está hecho, 100% si no empezamos delivery).</div>
+      </div>
+      <div class="border-b border-ink-900/10 pb-4">
+        <button @click="open = open === 3 ? 0 : 3" class="w-full text-left py-3 flex justify-between items-center font-semibold">
+          <span>¿Trabajas con startups en cualquier industria?</span>
+          <i :class="open === 3 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 3" x-collapse class="pb-3 text-ink-900/70">Especializado en SaaS B2B, productized services, info-products, herramientas IA. Si tu industria es regulada (legal, médico, financiero) hablamos antes para que sepas mis límites.</div>
+      </div>
+      <div class="border-b border-ink-900/10 pb-4">
+        <button @click="open = open === 4 ? 0 : 4" class="w-full text-left py-3 flex justify-between items-center font-semibold">
+          <span>¿Cuántos clientes acepto al mes?</span>
+          <i :class="open === 4 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 4" x-collapse class="pb-3 text-ink-900/70">Máximo 4 paquetes al mes para garantizar plazo. Si reservas con anticipación, te aseguro slot. Si vienes de improviso, posible lista de espera 2-3 semanas.</div>
+      </div>
+      <div class="border-b border-ink-900/10 pb-4">
+        <button @click="open = open === 5 ? 0 : 5" class="w-full text-left py-3 flex justify-between items-center font-semibold">
+          <span>¿Aceptas pagos en plazos?</span>
+          <i :class="open === 5 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 5" x-collapse class="pb-3 text-ink-900/70">Para paquetes superiores a €1.500, pago en 2 cuotas: 50% al kick-off, 50% al entregar. Stripe Payment Links facilita ambas. Facturación con IVA EU.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BOOK CALL ─────────────────────── -->
+<section id="book" class="py-32 bg-ink-900 text-white relative overflow-hidden">
+  <div class="absolute inset-0 noise opacity-50"></div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative">
+    <p class="text-xs uppercase tracking-widest text-primary-500 font-semibold mb-3">Reserva tu call</p>
+    <h2 class="display text-5xl md:text-7xl mb-6 leading-[0.95]">
+      30 minutos.<br>
+      <span class="italic text-primary-500">Sin compromiso.</span>
+    </h2>
+    <p class="text-xl text-white/60 max-w-2xl mx-auto mb-10">
+      Cuéntame qué quieres lanzar. Te digo si encajas, qué paquete y plazo realista.
+      Si no encajamos, te recomiendo a alguien.
+    </p>
+    <a href="https://calendly.com/jorgeaguirre" target="_blank" class="inline-block bg-primary-500 text-ink-900 px-10 py-5 rounded-full font-bold text-xl hover:bg-white transition shadow-2xl">
+      Reservar en Calendly →
+    </a>
+    <p class="text-sm text-white/40 mt-6">Slots típicos: martes y jueves 16:00-19:00 CET</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────── -->
+<footer class="py-12 bg-ink-950 text-white/60 border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+    <div>
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-white text-ink-900 flex items-center justify-center display text-xl">J</div>
+        <div>
+          <p class="font-bold text-white">Jorge Aguirre</p>
+          <p class="text-xs">Studio · founder partner</p>
+        </div>
+      </div>
+      <p>Lanzo negocios digitales en días. Hecho desde Madrid con un stack potenciado por IA.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-white mb-3">Servicios</p>
+      <ul class="space-y-1.5">
+        <li><a href="#services" class="hover:text-white">Landing 48h · €497</a></li>
+        <li><a href="#services" class="hover:text-white">Brand + Landing · €1.497</a></li>
+        <li><a href="#services" class="hover:text-white">MVP SaaS 7 días · €2.997</a></li>
+        <li><a href="#services" class="hover:text-white">Pitch Deck · €1.297</a></li>
+        <li><a href="#services" class="hover:text-white">Funnel completo · €2.497</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-semibold text-white mb-3">Contacto</p>
+      <ul class="space-y-1.5">
+        <li><a href="mailto:Aguirre_coslada@hotmail.com" class="hover:text-white">Email</a></li>
+        <li><a href="#" class="hover:text-white">LinkedIn</a></li>
+        <li><a href="#" class="hover:text-white">Twitter</a></li>
+        <li><a href="#book" class="hover:text-white">Reservar call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 mt-12 pt-6 text-center text-xs">
+    © 2026 Jorge Aguirre Studio · Demo version · Hecho con sus propias 12 skills
+  </div>
+</footer>
+
+<!-- AI Neural Network Background Script -->
+<script src="../shared/ai-bg.js"></script>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

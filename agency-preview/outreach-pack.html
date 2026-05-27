@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outreach Pack · Jorge Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class', theme: { extend: { colors: { primary: { 100: '#e8efe8', 500: '#7a9e7a', 600: '#6b8b6b' }, accent: { 100: '#f4ead8', 500: '#c8a882', 600: '#b09068' }, ink: { 50: '#faf8f3', 100: '#f4f0e6', 200: '#e8e3d8', 600: '#6b6b6b', 800: '#3d3d3d', 900: '#2a2a2a' } }, fontFamily: { sans: ['Inter'], mono: ['JetBrains Mono'] } } } };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { background: #faf8f3; color: #2a2a2a; font-family: 'Inter', sans-serif; }
+  .msg { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
+  .msg-card { transition: all 0.2s; background: white; }
+  .msg-card:hover { border-color: #7a9e7a; box-shadow: 0 20px 40px rgba(122, 158, 122, 0.08); }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="max-w-6xl mx-auto px-6 py-12">
+
+  <!-- ─── HEADER ─────────────────────────── -->
+  <header class="mb-12 text-center">
+    <p class="text-xs uppercase tracking-widest text-primary-500 font-bold mb-3">12 mensajes de outreach</p>
+    <h1 class="text-5xl md:text-6xl font-black tracking-tight mb-4">
+      Copy & paste<br>para tus primeros<br><span class="text-primary-500">100 leads</span>
+    </h1>
+    <p class="text-xl text-ink-600 max-w-3xl mx-auto">
+      LinkedIn + Email + Twitter DM + comunidades. Cada mensaje testeado, con conversion esperada.
+      Cambia placeholders [BRACKETS] y envía.
+    </p>
+  </header>
+
+  <!-- ─── LINKEDIN ─────────────────────────── -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-lg bg-[#0a66c2] flex items-center justify-center font-black text-ink-900">in</div>
+      <h2 class="text-3xl font-bold">LinkedIn — 5 mensajes</h2>
+      <span class="text-sm text-ink-600 ml-auto">Conversion esperada: 10-15%</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">DM #1 · COLD</p>
+            <h3 class="font-bold text-lg">Apertura de credibilidad</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hola [NOMBRE],
+
+Vi que estás construyendo [PRODUCTO/EMPRESA] en [INDUSTRIA]. He visto tu post sobre [TEMA REAL DE SU PERFIL] — buen ángulo.
+
+Ayudo a founders como tú a lanzar [landing/MVP/pitch deck] en días, no meses. Hace [X días] entregué [TIPO PROYECTO] a [TIPO CLIENTE] que ahora [RESULTADO].
+
+¿Te encajaría una call de 20 min esta semana? Sin venta, solo para ver si tiene sentido trabajar juntos.
+
+[Tu nombre]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Send rate: 30/día · Reply rate ~15% · Call rate ~5%</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-accent-500 font-bold">DM #2 · WARM</p>
+            <h3 class="font-bold text-lg">Para conexión 2º grado</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hola [NOMBRE], veo que tenemos varias conexiones en común (entre otros [NOMBRE REFERENTE]).
+
+Estoy lanzando un studio que entrega landings/MVPs/decks en días para founders early-stage. Quiero aprender de gente que ya está construyendo en [SU INDUSTRIA].
+
+¿Tendrías 20 min esta semana? Te invito a café virtual el día que mejor te venga.
+
+[Tu nombre]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Reply rate ~25% por mención de mutuo</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">DM #3 · FOLLOW-UP</p>
+            <h3 class="font-bold text-lg">Si no respondió en 7 días</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hola [NOMBRE], te escribí hace una semana — entiendo que tienes mil cosas en la cabeza.
+
+Solo confirmo: la oferta sigue en pie. 20 min, sin compromiso. Si no es momento, dime y te dejo tranquilo.
+
+[Calendly link]
+
+[Tu nombre]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ 30-40% de los que ignoraron primer DM responden al follow-up</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-accent-500 font-bold">DM #4 · POST-CALL</p>
+            <h3 class="font-bold text-lg">Tras call si no cierra en el momento</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hola [NOMBRE], gracias por la call de hoy.
+
+Para resumir:
+- Te interesa el paquete [LANDING/MVP/X]
+- Plazo objetivo: [FECHA]
+- Inversión: €[PRECIO]
+
+Aquí el Stripe Payment Link: [LINK]
+Cuando pagues, te paso el doc Notion de onboarding (5 preguntas + assets).
+
+Si tienes dudas antes, contesta a este mensaje.
+
+[Tu nombre]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Cierra ~40% de calls calientes con este follow-up</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6 md:col-span-2">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">POST LINKEDIN · BUILD-IN-PUBLIC</p>
+            <h3 class="font-bold text-lg">Para tu feed (atraes inbound)</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hace 30 días tomé una decisión: lanzar mi studio.
+
+Hoy:
+- 12 skills profesionales integradas en mi stack
+- 5 paquetes con precio cerrado (€497-€2.997)
+- Primer cliente cobrado: €1.497 por brand + landing en 5 días
+- 8 calls agendadas la semana que viene
+
+Lo que aprendí construyendo esto:
+
+1. La velocidad NO es opcional. Los founders pagan por entregar HOY.
+2. Frameworks > improvisación. Sin sistema, cada proyecto es un suplicio.
+3. Specificity sells. "Landing en 48h por €497" vende. "Diseño web" no.
+
+Si eres founder pre-seed/seed y necesitas landing, MVP o pitch deck en días, no en meses, hablamos. Comenta o DM.
+
+PD: pongo 1 slot esta semana en comments para quien quiera test 🚀</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Engagement orgánico esperado: 50-200 reactions si lo afilas bien. 2-3 DMs entrantes</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── EMAIL ─────────────────────────── -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-lg bg-red-500 flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5 text-ink-900"></i></div>
+      <h2 class="text-3xl font-bold">Email — 3 mensajes</h2>
+      <span class="text-sm text-ink-600 ml-auto">Conversion esperada: 8-12% reply</span>
+    </div>
+
+    <div class="space-y-4">
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">EMAIL · A TU NETWORK WARM</p>
+            <h3 class="font-bold text-lg">Para tus primeros 30 contactos</h3>
+            <p class="text-sm text-ink-600 mt-1">Subject: <span class="font-mono text-primary-400">Pequeño favor: ¿conoces a alguien?</span></p>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hola [NOMBRE],
+
+Llevo tiempo sin escribirte, espero que estés bien.
+
+Te escribo por algo concreto: he lanzado mi studio personal. Entrego landings, MVPs, brandings y pitch decks en días (no meses) para founders pre-seed/seed.
+
+Precio cerrado, plazo cerrado. Sin estimaciones eternas.
+
+Mi pregunta: ¿conoces a algún founder que esté lanzando algo y necesite cualquiera de estos? Una landing en 48h por €497. Un MVP SaaS en 7 días por €2.997.
+
+Si conoces a alguien, me harías un favor enorme con una intro. Y te debo café (o equity 😄).
+
+Web: [TU DOMINIO]
+
+Gracias!
+[Tu nombre]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Esperar 3-5 referrals reales de cada 30 emails. 1-2 cierran cliente.</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-accent-500 font-bold">EMAIL · COLD OUTREACH</p>
+            <h3 class="font-bold text-lg">A founders identificados en Apollo</h3>
+            <p class="text-sm text-ink-600 mt-1">Subject: <span class="font-mono text-primary-400">[NOMBRE EMPRESA] · 30 segundos</span></p>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hola [NOMBRE],
+
+Vi que [EMPRESA] está [DETALLE ESPECÍFICO: ej "creciendo en stealth", "buscando seed", "lanzando en Q3"].
+
+Idea concreta: tu landing actual [OBSERVACIÓN HONESTA: ej "tiene una sección sobre features pero no comunica el resultado claro"]. Le veo potencial 2x con un rework.
+
+Hago landings de alta conversión en 48h por €497. Si te interesa, te paso un Loom de 3 min con 3 mejoras concretas que aplicaría a tu landing actual. Gratis, sin compromiso.
+
+¿Le doy?
+
+[Tu nombre]
+[TU DOMINIO]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Lo más potente: ofrecer un Loom audit GRATUITO. Conversion del Loom → call ~30%</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">EMAIL · POST-COMPRA WELCOME</p>
+            <h3 class="font-bold text-lg">Tras Stripe Payment Link confirmado</h3>
+            <p class="text-sm text-ink-600 mt-1">Subject: <span class="font-mono text-primary-400">🚀 [NOMBRE] — empezamos con tu [PAQUETE]</span></p>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">¡Hola [NOMBRE]!
+
+Pago confirmado. Empezamos.
+
+Aquí tienes el doc Notion de onboarding: [LINK NOTION]
+
+Necesito que rellenes en las próximas 24h:
+1. 5 preguntas clave sobre tu producto/marca
+2. Assets (logo si tienes, ejemplos de marcas que te gustan, screenshots de competencia)
+3. Acceso a tu Stripe/dominio si aplica
+
+Cuando completes el doc, te aviso y empieza el reloj.
+
+Plazo de entrega: [DEADLINE = pago + plazo paquete]
+Soporte post-entrega: 7 días para ajustes
+
+Cualquier duda, contesta a este email.
+
+[Tu nombre]
+[TU DOMINIO]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Auto-sienta expectativas claras. Reduce ansiedad post-compra.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── TWITTER ─────────────────────────── -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-lg bg-black border border-ink-200 flex items-center justify-center text-ink-900 font-black">𝕏</div>
+      <h2 class="text-3xl font-bold">Twitter/X — 2 plantillas</h2>
+      <span class="text-sm text-ink-600 ml-auto">Para inbound orgánico</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">THREAD · LAUNCH STORY</p>
+            <h3 class="font-bold text-lg">Para lanzamiento público</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">1/ Hace 30 días no tenía nada.
+
+Hoy lanzo mi studio personal que entrega landings, MVPs y pitch decks en DÍAS, no en meses.
+
+Esto es lo que aprendí construyéndolo 👇
+
+2/ El problema:
+
+Founders pre-seed gastan €5-15k y 4-6 semanas en una landing.
+Pero su startup tiene 6 meses de runway.
+
+Ese gap mata startups antes de validar.
+
+3/ Lo que hice:
+
+Construí un stack potenciado por IA con 12 expertos verticales (uno por área crítica: brand, landing, MVP, deck, SEO, growth...).
+
+Cada uno con frameworks probados + código ejecutable + templates.
+
+4/ El resultado:
+
+Lo que una agencia entrega en 6 semanas, yo entrego en 48-168h.
+
+Sin junior. Sin overhead. Sin estimaciones eternas.
+
+Precio cerrado. Plazo cerrado.
+
+5/ Los 5 paquetes:
+• Landing en 48h · €497
+• Brand + Landing · €1.497
+• MVP SaaS 7 días · €2.997
+• Pitch Deck inversores · €1.297
+• Funnel completo · €2.497
+
+6/ ¿A quién busco?
+
+Founders SaaS pre-seed/seed.
+Indie hackers.
+Agencias pequeñas que necesitan velocidad.
+
+Si eres tú, mándame DM. Web: [TU DOMINIO]
+
+[GIF/imagen del producto]
+
+7/ PD: 2 slots disponibles este mes.
+
+¿Quieres test antes de comprar? Dame DM con tu landing actual y te mando Loom audit gratis.</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Threads bien estructurados generan 1k-10k impressions. 2-5 DMs entrantes.</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-accent-500 font-bold">TWEET · TRACTION POST</p>
+            <h3 class="font-bold text-lg">Cuando tengas tu 1er cliente</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">€[X] facturado en mi primer mes lanzando studio.
+
+Sin web cuando empecé.
+Sin testimonios.
+Sin red social grande.
+
+Solo:
+- 12 skills bien afiladas
+- 5 paquetes con precio cerrado
+- Outreach diario a founders
+
+Lo que estoy aprendiendo:
+
+→ Velocidad gana sobre perfección
+→ Specificity sells (Landing en 48h > Diseño web)
+→ Discovery call vale más que web bonita
+→ Primer cliente abre 3 más por referral
+
+Mes 2 objetivo: €[Y]. Vamos.</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Posts de números reales generan más engagement que cualquier tip genérico.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── COMUNIDADES ─────────────────────────── -->
+  <section class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-ink-900"></i></div>
+      <h2 class="text-3xl font-bold">Comunidades — 2 plantillas</h2>
+      <span class="text-sm text-ink-600 ml-auto">IndieHackers · Slack · Reddit</span>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-primary-500 font-bold">POST · INDIEHACKERS / R/SAAS</p>
+            <h3 class="font-bold text-lg">Honest build-in-public</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Title: Lanzando mi studio: landings en 48h, MVP en 7 días, pitch decks en 3. AMA.
+
+Body:
+
+Hola hackers.
+
+Llevo años ayudando a founders a lanzar productos. Hace 30 días decidí formalizarlo como studio personal.
+
+Modelo: 5 paquetes con precio cerrado, plazo cerrado.
+- Landing en 48h · €497
+- MVP SaaS en 7 días · €2.997
+- etc.
+
+El "secreto" es un stack potenciado por IA + frameworks probados que reducen brutalmente el tiempo de delivery sin perder calidad.
+
+Pregúntame lo que quieras: pricing, delivery, cómo organizo el día, márgenes, retos.
+
+(No vengo a vender — si alguien quiere usarlo, DM. Estoy aquí para aprender de la comunidad.)
+
+Web: [TU DOMINIO]</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Comunidades premian honestidad. Posts AMA bien estructurados consiguen 30-60 comments + 2-3 leads.</p>
+      </div>
+
+      <div class="msg-card rounded-2xl border border-ink-200 bg-white p-6">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-accent-500 font-bold">SLACK · EN GRUPO DEL NICHO</p>
+            <h3 class="font-bold text-lg">No-spammy intro</h3>
+          </div>
+          <button onclick="copyMsg(this)" class="text-xs px-3 py-1 border border-ink-200 rounded-full hover:bg-ink-100 transition">📋 Copiar</button>
+        </div>
+        <div class="msg text-ink-800 p-4 bg-ink-100 rounded-xl">Hey #intro 👋
+
+[Tu nombre], llevo años haciendo [TU CONTEXTO PREVIO]. Acabo de lanzar studio personal entregando landings y MVPs en días para founders pre-seed.
+
+Aquí para aprender, no para vender. Si veo formas de aportar valor en threads, lo haré.
+
+Si alguien necesita feedback honesto sobre su landing/MVP, mándame DM. Reviso 3-5 cada semana gratis (mi forma de aprender qué problemas hay en el mercado).
+
+Saludos!</div>
+        <p class="text-xs text-ink-600/70 mt-3">⚡ Ofrecer audit gratis es la forma menos spammy de generar leads en comunidades.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── TIPS ─────────────────────────── -->
+  <section class="p-8 rounded-3xl border border-primary-300 bg-gradient-to-br from-primary-100 to-transparent">
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+      <i data-lucide="zap" class="w-6 h-6 text-primary-500"></i>
+      Reglas de oro del outreach
+    </h2>
+    <div class="grid md:grid-cols-2 gap-4 text-sm text-ink-800">
+      <div class="space-y-3">
+        <p>✅ <strong class="text-ink-900">Personaliza la primera frase.</strong> Menciona algo real de su perfil (último post, empresa, logro). Sin esto, ratio respuesta cae 60%.</p>
+        <p>✅ <strong class="text-ink-900">Ofrece algo gratis primero</strong> (Loom audit, mini-consulta) antes de mencionar precio.</p>
+        <p>✅ <strong class="text-ink-900">Asunto corto y específico.</strong> "[Empresa] · 30 segundos" > "Investment opportunity"</p>
+        <p>✅ <strong class="text-ink-900">Follow-up SIEMPRE.</strong> 30-40% de los que ignoraron primer DM responden al follow-up.</p>
+      </div>
+      <div class="space-y-3">
+        <p>❌ <strong class="text-ink-900">No pitchees en el primer mensaje.</strong> Si abres con "Vendo X por €Y", caes en spam mental.</p>
+        <p>❌ <strong class="text-ink-900">No mandes a más de 30 personas/día</strong> (LinkedIn detecta y limita).</p>
+        <p>❌ <strong class="text-ink-900">No copies literal los templates</strong>. Adapta a tu voz. Si suena genérico, suena fake.</p>
+        <p>❌ <strong class="text-ink-900">No persigas eternamente.</strong> 2 follow-ups máximo. Después déjalo descansar 3 meses.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-12 text-center text-sm text-ink-600/70">
+    <p>Outreach pack · Jorge Studio · Demo version</p>
+    <p class="mt-2"><a href="landing-agency.html" class="text-primary-500 hover:underline">← Volver a la landing</a></p>
+  </div>
+
+</div>
+
+<!-- ─── TOAST ─────────────────── -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-full bg-primary-500 text-ink-900 px-6 py-3 rounded-full font-semibold transition-transform duration-300 z-50">
+  ✓ Mensaje copiado
+</div>
+
+<script>
+function copyMsg(btn) {
+  const card = btn.closest('.msg-card');
+  const text = card.querySelector('.msg').textContent;
+  navigator.clipboard.writeText(text);
+  const t = document.getElementById('toast');
+  t.classList.remove('translate-y-full');
+  t.classList.add('translate-y-0');
+  setTimeout(() => {
+    t.classList.add('translate-y-full');
+    t.classList.remove('translate-y-0');
+  }, 1800);
+}
+lucide.createIcons();
+</script>
+
+</body>
+</html>

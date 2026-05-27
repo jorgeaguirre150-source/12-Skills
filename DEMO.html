@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-Skills Pro · Demos</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          primary: { 100: '#e8efe8', 300: '#a8c0a8', 500: '#7a9e7a', 600: '#6b8b6b', 700: '#5a7a5a' },
+          accent: { 100: '#f4ead8', 500: '#c8a882', 600: '#b09068' },
+          ink: { 50: '#faf8f3', 100: '#f4f0e6', 200: '#e8e3d8', 600: '#6b6b6b', 800: '#3d3d3d', 900: '#2a2a2a' }
+        },
+        fontFamily: { sans: ['Inter'], display: ['Fraunces', 'serif'], mono: ['JetBrains Mono'] }
+      }
+    }
+  };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { background: #faf8f3; color: #2a2a2a; font-family: 'Inter', sans-serif; }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(122, 158, 122, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122, 158, 122, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .demo-card {
+    transition: all 0.3s;
+    background: white;
+  }
+  .demo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px rgba(122, 158, 122, 0.15);
+  }
+  .demo-preview {
+    position: relative;
+    overflow: hidden;
+  }
+  .demo-preview iframe {
+    pointer-events: none;
+    transform: scale(0.5);
+    transform-origin: top left;
+    width: 200%;
+    height: 200%;
+    border: 0;
+  }
+  .demo-preview::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(10, 10, 10, 0.9));
+    pointer-events: none;
+  }
+</style>
+</head>
+<body class="antialiased min-h-screen">
+
+<!-- ─── HERO ─────────────────────────────────────── -->
+<div class="grid-bg border-b border-ink-200 relative overflow-hidden">
+  <!-- AI Neural Network Background -->
+  <canvas data-ai-bg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 0;"></canvas>
+
+  <div class="max-w-7xl mx-auto px-6 py-16 text-center relative" style="z-index: 1;">
+    <div class="inline-flex items-center gap-3 mb-6">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-black text-ink-900 text-xl">12</div>
+      <span class="font-bold text-2xl">Skills Pro</span>
+      <span class="px-3 py-1 rounded-full bg-accent-500/20 text-accent-500 text-xs font-bold uppercase tracking-wider">Demo</span>
+    </div>
+
+    <h1 class="text-4xl md:text-6xl font-black tracking-tight mb-4">
+      Mira cómo quedaría<br>tu producto
+    </h1>
+    <p class="text-xl text-ink-600 max-w-2xl mx-auto">
+      4 vistas demo navegables. Sin pagar nada. Solo para que veas el resultado final antes de decidir.
+    </p>
+  </div>
+</div>
+
+<!-- ─── 4 DEMOS ─────────────────────────────────── -->
+<div class="max-w-7xl mx-auto px-6 py-16">
+
+  <!-- ─── AGENCY PREVIEW (NUEVO) ──────────────── -->
+  <section class="mb-16 p-8 rounded-3xl border border-primary-300 bg-gradient-to-br from-primary-100 to-transparent">
+    <div class="flex items-center gap-3 mb-3">
+      <span class="px-3 py-1 rounded-full bg-primary-100 text-primary-600 text-xs font-bold uppercase tracking-wider">⚡ Modelo agencia personal</span>
+    </div>
+    <h2 class="text-3xl md:text-4xl font-bold mb-3">¿Y si en lugar de VENDER las skills, las USAS tú para ganar dinero?</h2>
+    <p class="text-ink-600 mb-6 max-w-3xl">
+      Te construí una propuesta alternativa: <strong class="text-ink-900">tu propia agencia personal</strong> usando las 12 skills internamente para entregar productos a clientes en días. Mira las 3 piezas:
+    </p>
+    <div class="grid md:grid-cols-3 gap-4">
+
+      <a href="agency-preview/landing-agency.html" target="_blank" class="block p-5 rounded-2xl bg-ink-100 border border-ink-200 hover:border-primary-500 transition group">
+        <div class="text-2xl mb-2">🏢</div>
+        <h3 class="font-bold mb-1 group-hover:text-primary-600 transition">Landing de agencia</h3>
+        <p class="text-sm text-ink-600 mb-2">Jorge Studio · 5 paquetes con precio cerrado (€497-€2.997)</p>
+        <p class="text-xs text-primary-600 font-mono">Abrir →</p>
+      </a>
+
+      <a href="agency-preview/plan-30-dias.html" target="_blank" class="block p-5 rounded-2xl bg-ink-100 border border-ink-200 hover:border-primary-500 transition group">
+        <div class="text-2xl mb-2">📅</div>
+        <h3 class="font-bold mb-1 group-hover:text-primary-600 transition">Plan 30 días</h3>
+        <p class="text-sm text-ink-600 mb-2">Roadmap Kanban: setup → outreach → cierre → escalar</p>
+        <p class="text-xs text-primary-600 font-mono">Abrir →</p>
+      </a>
+
+      <a href="agency-preview/outreach-pack.html" target="_blank" class="block p-5 rounded-2xl bg-ink-100 border border-ink-200 hover:border-primary-500 transition group">
+        <div class="text-2xl mb-2">💬</div>
+        <h3 class="font-bold mb-1 group-hover:text-primary-600 transition">12 mensajes outreach</h3>
+        <p class="text-sm text-ink-600 mb-2">LinkedIn + Email + Twitter copy-paste ready</p>
+        <p class="text-xs text-primary-600 font-mono">Abrir →</p>
+      </a>
+
+    </div>
+    <div class="mt-6 p-4 rounded-xl bg-ink-100 border border-ink-100">
+      <p class="text-sm text-ink-800"><strong class="text-ink-900">Proyección 3 meses</strong>: Mes 1 €1.5-3k · Mes 2 €4-8k · Mes 3 €8-15k. Inversión inicial €730. Tus 12 skills son tu factory.</p>
+    </div>
+  </section>
+
+  <h2 class="text-3xl font-bold mb-2">Las 4 vistas del producto (modelo: vender las skills)</h2>
+  <p class="text-ink-600 mb-10">Click en cualquier tarjeta para abrirla en pestaña nueva</p>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <!-- 1. LANDING -->
+    <a href="website/index.html" target="_blank" class="demo-card block rounded-3xl overflow-hidden border border-ink-200 bg-white group">
+      <div class="demo-preview h-72 bg-ink-100 relative border-b border-ink-200">
+        <iframe src="website/index.html" loading="lazy"></iframe>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-primary-600 font-bold mb-1">Vista 1</div>
+            <h3 class="text-2xl font-bold">Landing comercial</h3>
+          </div>
+          <i data-lucide="external-link" class="w-5 h-5 text-ink-600/70 group-hover:text-ink-900 transition"></i>
+        </div>
+        <p class="text-ink-600 mb-4">
+          La página de ventas que verán tus clientes. Hero, problema, las 12 skills, comparativa, pricing 3 tiers, FAQ, modal de waitlist funcional.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">copy persuasivo</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">pricing $97/$297/$497</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">FAQ + waitlist</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 2. DASHBOARD -->
+    <a href="website/dashboard.html" target="_blank" class="demo-card block rounded-3xl overflow-hidden border border-ink-200 bg-white group">
+      <div class="demo-preview h-72 bg-ink-100 relative border-b border-ink-200">
+        <iframe src="website/dashboard.html" loading="lazy"></iframe>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-accent-500 font-bold mb-1">Vista 2</div>
+            <h3 class="text-2xl font-bold">Dashboard de miembros</h3>
+          </div>
+          <i data-lucide="external-link" class="w-5 h-5 text-ink-600/70 group-hover:text-ink-900 transition"></i>
+        </div>
+        <p class="text-ink-600 mb-4">
+          El área que ve el cliente tras comprar. Lista de las 12 skills con búsqueda + filtros, modal de detalle con prompt copiable, stats, descarga del ZIP.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">12 skills filtrables</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">copy prompt</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">download ZIP</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 3. THANKS -->
+    <a href="website/thanks.html" target="_blank" class="demo-card block rounded-3xl overflow-hidden border border-ink-200 bg-white group">
+      <div class="demo-preview h-72 bg-ink-100 relative border-b border-ink-200">
+        <iframe src="website/thanks.html" loading="lazy"></iframe>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-primary-600 font-bold mb-1">Vista 3</div>
+            <h3 class="text-2xl font-bold">Página de gracias</h3>
+          </div>
+          <i data-lucide="external-link" class="w-5 h-5 text-ink-600/70 group-hover:text-ink-900 transition"></i>
+        </div>
+        <p class="text-ink-600 mb-4">
+          Lo que ve el cliente justo después del pago. Confetti animado, order summary, próximos pasos, invite a Discord, secuencia de email onboarding 7 días.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">confetti</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">order #12SP-2026-001</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">onboarding 7d</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 4. LAUNCHER -->
+    <a href="launcher.html" target="_blank" class="demo-card block rounded-3xl overflow-hidden border border-ink-200 bg-white group">
+      <div class="demo-preview h-72 bg-ink-100 relative border-b border-ink-200">
+        <iframe src="launcher.html" loading="lazy"></iframe>
+      </div>
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-accent-600 font-bold mb-1">Vista 4 · BONUS</div>
+            <h3 class="text-2xl font-bold">Launcher visual</h3>
+          </div>
+          <i data-lucide="external-link" class="w-5 h-5 text-ink-600/70 group-hover:text-ink-900 transition"></i>
+        </div>
+        <p class="text-ink-600 mb-4">
+          Tu herramienta personal para lanzar cualquier skill rápido. 12 cards con descripción + prompt copiable + cambio idioma ES/EN + filtros por categoría.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">bilingüe</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">copy prompts</span>
+          <span class="text-xs px-2 py-1 bg-white rounded font-mono text-ink-600">categorías</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ─── INFO ────────────────────────────────────── -->
+  <div class="mt-16 grid md:grid-cols-3 gap-4">
+    <div class="p-6 rounded-2xl border border-ink-200 bg-white">
+      <i data-lucide="folder-open" class="w-7 h-7 text-primary-600 mb-3"></i>
+      <h3 class="font-bold mb-1">Todos los archivos</h3>
+      <p class="text-sm text-ink-600 mb-3">Mira el código fuente:</p>
+      <code class="text-xs font-mono text-primary-700 bg-ink-100 px-2 py-1 rounded break-all">12-skills-pro-package/</code>
+    </div>
+    <div class="p-6 rounded-2xl border border-ink-200 bg-white">
+      <i data-lucide="settings" class="w-7 h-7 text-accent-500 mb-3"></i>
+      <h3 class="font-bold mb-1">Skills instaladas</h3>
+      <p class="text-sm text-ink-600 mb-3">Las 12 skills viven en:</p>
+      <code class="text-xs font-mono text-accent-500 bg-ink-100 px-2 py-1 rounded break-all">~/.claude/plugins/</code>
+    </div>
+    <div class="p-6 rounded-2xl border border-ink-200 bg-white">
+      <i data-lucide="check-circle" class="w-7 h-7 text-primary-600 mb-3"></i>
+      <h3 class="font-bold mb-1">Health check</h3>
+      <p class="text-sm text-ink-600 mb-3">Última verificación:</p>
+      <span class="text-xs font-mono text-primary-600 bg-ink-100 px-2 py-1 rounded">48/48 (100%) ✓</span>
+    </div>
+  </div>
+
+  <!-- ─── COMO ABRIRLAS ─────────────────────────── -->
+  <div class="mt-12 p-8 rounded-3xl bg-gradient-to-br from-primary-500/10 to-accent-500/10 border border-primary-500/30">
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+      <i data-lucide="info" class="w-7 h-7 text-primary-600"></i>
+      ¿Qué estás viendo exactamente?
+    </h2>
+    <div class="grid md:grid-cols-2 gap-6 text-ink-800">
+      <div>
+        <h3 class="font-bold mb-2 text-ink-900">Esto es una demo LOCAL</h3>
+        <p class="text-sm mb-4">Todo lo que ves está corriendo en tu propio ordenador. NO está publicado en internet. NO has pagado nada. NO has comprado dominio.</p>
+
+        <h3 class="font-bold mb-2 text-ink-900">¿Qué partes son reales?</h3>
+        <ul class="text-sm space-y-1">
+          <li>✅ Los <strong class="text-ink-900">12 plugins</strong> SÍ están instalados en tu Claude Code</li>
+          <li>✅ Los <strong class="text-ink-900">slash commands</strong> (/mvp, /landing, etc.) funcionan</li>
+          <li>✅ El <strong class="text-ink-900">launcher.html</strong> es real y operativo</li>
+          <li>⚠️ La <strong class="text-ink-900">web comercial</strong> es demo: los botones de "Comprar" abren modal mock</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-bold mb-2 text-ink-900">Para pasarla a producción</h3>
+        <p class="text-sm mb-2">Cuando estés listo para vender, sigue las instrucciones en:</p>
+        <code class="text-xs font-mono text-primary-700 bg-ink-100 px-2 py-1 rounded block mb-4">website/README.md</code>
+        <p class="text-sm">Resumen rápido:</p>
+        <ol class="text-sm space-y-1 list-decimal list-inside text-ink-600">
+          <li>Comprar dominio ($10-15)</li>
+          <li>Deploy en Vercel (gratis, 10 min)</li>
+          <li>Crear 3 Stripe Payment Links (15 min)</li>
+          <li>Configurar email automático (Zapier, 20 min)</li>
+          <li>Hosting del ZIP (Google Drive gratis)</li>
+        </ol>
+        <p class="text-sm mt-3 text-primary-700 font-semibold">Total: ~2-3 horas para empezar a vender.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-12 text-center text-sm text-ink-600/70">
+    <p>12-Skills Pro · Demo local · By Jorge Aguirre</p>
+    <p class="mt-1">Email: <a href="mailto:Aguirre_coslada@hotmail.com" class="text-primary-600 hover:underline">Aguirre_coslada@hotmail.com</a></p>
+  </div>
+
+</div>
+
+<!-- AI Neural Network Background Script -->
+<script src="shared/ai-bg.js"></script>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

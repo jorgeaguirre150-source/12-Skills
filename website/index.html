@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- SEO -->
+<title>12-Skills Pro · El studio completo dentro de Claude Code</title>
+<meta name="description" content="12 skills profesionales para Claude Code: agentes IA, MVPs, landings, branding, SaaS, deck, SEO, growth. Bilingüe ES+EN. Lanza tu negocio digital con expertos integrados.">
+<link rel="canonical" href="https://12skills.pro">
+
+<!-- OG -->
+<meta property="og:title" content="12-Skills Pro · Tu studio dentro de Claude Code">
+<meta property="og:description" content="12 expertos profesionales integrados en Claude Code para construir tu negocio digital end-to-end.">
+<meta property="og:type" content="website">
+
+<!-- Fonts + Tailwind -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          primary: { 50: '#f0f4f0', 100: '#e8efe8', 300: '#a8c0a8', 500: '#7a9e7a', 600: '#6b8b6b', 700: '#5a7a5a', 800: '#4a6649', 900: '#3a5239' },
+          accent: { 100: '#f4ead8', 500: '#c8a882', 600: '#b09068' },
+          ink: { 50: '#faf8f3', 100: '#f4f0e6', 200: '#e8e3d8', 600: '#6b6b6b', 800: '#3d3d3d', 900: '#2a2a2a' }
+        },
+        fontFamily: { sans: ['Inter', 'system-ui'], display: ['Fraunces', 'serif'], mono: ['JetBrains Mono'] }
+      }
+    }
+  };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<style>
+  body { background: #faf8f3; color: #2a2a2a; font-family: 'Inter', sans-serif; }
+  .gradient-text {
+    background: linear-gradient(135deg, #2a2a2a 0%, #7a9e7a 50%, #c8a882 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .display { font-family: 'Fraunces', serif; letter-spacing: -0.03em; }
+  .glow {
+    box-shadow: 0 20px 60px rgba(122, 158, 122, 0.15);
+  }
+  .skill-card {
+    transition: all 0.3s;
+    background: #ffffff;
+  }
+  .skill-card:hover {
+    transform: translateY(-4px);
+    border-color: #7a9e7a;
+    box-shadow: 0 20px 40px rgba(122, 158, 122, 0.12);
+  }
+  .marquee {
+    animation: scroll 30s linear infinite;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(122, 158, 122, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(122, 158, 122, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ─── NAV ───────────────────────────────────────── -->
+<nav class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl border-b border-ink-200">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-black text-white">12</div>
+      <span class="font-bold text-lg">Skills Pro</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm text-ink-800">
+      <a href="#skills" class="hover:text-white transition">Las 12 skills</a>
+      <a href="#how" class="hover:text-white transition">Cómo funciona</a>
+      <a href="#pricing" class="hover:text-white transition">Precios</a>
+      <a href="#faq" class="hover:text-white transition">FAQ</a>
+    </div>
+    <button onclick="openWaitlist()" class="bg-white text-black px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-slate-100 transition">
+      Reservar acceso
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────── -->
+<section class="grid-bg min-h-screen flex items-center pt-20 relative overflow-hidden">
+  <!-- AI Neural Network Background -->
+  <canvas data-ai-bg class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 0;"></canvas>
+
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary-100 rounded-full blur-3xl" style="z-index: 0;"></div>
+
+  <div class="max-w-6xl mx-auto px-6 py-20 text-center relative" style="z-index: 1;">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary-300 bg-primary-100 mb-8">
+      <span class="w-2 h-2 bg-primary-500 rounded-full animate-pulse"></span>
+      <span class="text-sm text-primary-700">Beta privada · Acceso limitado</span>
+    </div>
+
+    <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 leading-[0.95]">
+      <span class="gradient-text">12 expertos</span><br>
+      dentro de tu Claude
+    </h1>
+
+    <p class="text-xl md:text-2xl text-ink-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+      Lanza tu negocio digital con un studio completo integrado en Claude Code.
+      <span class="text-white">Branding, MVP, landing, embudo, SaaS, deck, SEO, growth...</span>
+      Todo profesional. Todo bilingüe. Todo ejecutable.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+      <button onclick="openWaitlist()" class="bg-white text-black px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-100 transition glow">
+        Reservar mi acceso →
+      </button>
+      <a href="#skills" class="border border-ink-200 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white transition flex items-center justify-center gap-2">
+        <i data-lucide="play-circle" class="w-5 h-5"></i>
+        Ver las 12 skills
+      </a>
+    </div>
+
+    <p class="text-sm text-ink-600/70">⭐⭐⭐⭐⭐ &nbsp;Más de 200 founders en lista de espera · Lanzamiento Q2 2026</p>
+  </div>
+</section>
+
+<!-- ─── LOGOS MARQUEE ─────────────────────────────── -->
+<section class="py-12 border-y border-ink-200 bg-ink-100">
+  <p class="text-center text-xs uppercase tracking-widest text-ink-600/70 mb-6">Compatible con tu stack</p>
+  <div class="overflow-hidden">
+    <div class="marquee flex gap-12 whitespace-nowrap text-2xl font-bold text-ink-600/70">
+      <span>Claude Code</span><span>·</span>
+      <span>Anthropic SDK</span><span>·</span>
+      <span>Next.js</span><span>·</span>
+      <span>Vercel AI SDK</span><span>·</span>
+      <span>Supabase</span><span>·</span>
+      <span>Stripe</span><span>·</span>
+      <span>Tailwind</span><span>·</span>
+      <span>n8n</span><span>·</span>
+      <span>Make</span><span>·</span>
+      <span>Resend</span><span>·</span>
+      <span>Posthog</span><span>·</span>
+      <span>Langfuse</span><span>·</span>
+      <!-- duplicar para loop -->
+      <span>Claude Code</span><span>·</span>
+      <span>Anthropic SDK</span><span>·</span>
+      <span>Next.js</span><span>·</span>
+      <span>Vercel AI SDK</span><span>·</span>
+      <span>Supabase</span><span>·</span>
+      <span>Stripe</span><span>·</span>
+      <span>Tailwind</span><span>·</span>
+      <span>n8n</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEMA ──────────────────────────────────── -->
+<section class="py-24">
+  <div class="max-w-4xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">El problema de emprender solo</h2>
+    <p class="text-center text-ink-600 text-xl mb-16 max-w-2xl mx-auto">Tienes la idea. Te falta velocidad en 11 cosas más.</p>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="p-6 rounded-2xl border border-accent-500/30 bg-accent-100">
+        <div class="flex gap-3 items-start">
+          <i data-lucide="x-circle" class="w-6 h-6 text-accent-600 flex-shrink-0 mt-0.5"></i>
+          <p class="text-ink-800">Pierdes <strong class="text-white">3-5 días</strong> haciendo el branding sin saber por dónde empezar</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl border border-accent-500/30 bg-accent-100">
+        <div class="flex gap-3 items-start">
+          <i data-lucide="x-circle" class="w-6 h-6 text-accent-600 flex-shrink-0 mt-0.5"></i>
+          <p class="text-ink-800">Pagas <strong class="text-white">$2-5k</strong> a un copywriter por la landing, y vuelve genérica</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl border border-accent-500/30 bg-accent-100">
+        <div class="flex gap-3 items-start">
+          <i data-lucide="x-circle" class="w-6 h-6 text-accent-600 flex-shrink-0 mt-0.5"></i>
+          <p class="text-ink-800">Tu pitch deck parece <strong class="text-white">plantilla de Canva</strong> y mueres en slide 3 ante el VC</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl border border-accent-500/30 bg-accent-100">
+        <div class="flex gap-3 items-start">
+          <i data-lucide="x-circle" class="w-6 h-6 text-accent-600 flex-shrink-0 mt-0.5"></i>
+          <p class="text-ink-800">El SaaS está en localhost <strong class="text-white">3 semanas</strong> porque Stripe/auth/RLS te bloquean</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-2xl text-ink-800 mt-16 font-medium">
+      Y mientras... <span class="text-accent-500">el competidor lanza el suyo y captura tu mercado.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ─── SOLUCIÓN ──────────────────────────────────── -->
+<section id="how" class="py-24 border-y border-ink-200 bg-gradient-to-b from-primary-900/10 to-transparent">
+  <div class="max-w-5xl mx-auto px-6 text-center">
+    <div class="inline-block px-4 py-1 rounded-full bg-primary-100 text-primary-700 text-sm font-semibold mb-6">LA SOLUCIÓN</div>
+    <h2 class="text-4xl md:text-6xl font-bold mb-6">12 expertos que viven en Claude</h2>
+    <p class="text-xl text-ink-600 max-w-3xl mx-auto mb-16">
+      Cada skill activa un especialista. Pregunta lo correcto, aplica frameworks probados, entrega artefactos listos.
+      <span class="text-white">No teoría. Producto.</span>
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-white border border-ink-200">
+        <div class="w-14 h-14 rounded-2xl bg-primary-100 flex items-center justify-center mb-4 mx-auto">
+          <i data-lucide="cpu" class="w-7 h-7 text-primary-400"></i>
+        </div>
+        <h3 class="font-bold text-lg mb-2">1. Instalas en 1 minuto</h3>
+        <p class="text-sm text-ink-600">Las 12 skills se instalan en tu Claude Code. Sin servidor, sin auth, sin nada.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border border-ink-200">
+        <div class="w-14 h-14 rounded-2xl bg-accent-500/20 flex items-center justify-center mb-4 mx-auto">
+          <i data-lucide="message-circle" class="w-7 h-7 text-accent-500"></i>
+        </div>
+        <h3 class="font-bold text-lg mb-2">2. Hablas natural</h3>
+        <p class="text-sm text-ink-600">"Necesito un MVP de SaaS" → se activa <code class="text-primary-700">mvp-blueprint</code> y empieza por el scoping.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white border border-ink-200">
+        <div class="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center mb-4 mx-auto">
+          <i data-lucide="rocket" class="w-7 h-7 text-green-400"></i>
+        </div>
+        <h3 class="font-bold text-lg mb-2">3. Entrega producto</h3>
+        <p class="text-sm text-ink-600">Código, copy, deck, schema SQL, JSON de workflow... todo listo para usar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── LAS 12 SKILLS ─────────────────────────────── -->
+<section id="skills" class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-block px-4 py-1 rounded-full bg-accent-500/20 text-accent-500 text-sm font-semibold mb-6">EL CATÁLOGO</div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Las 12 skills</h2>
+      <p class="text-xl text-ink-600">Pulsa cualquiera para ver detalles</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="skills-grid">
+      <!-- Generadas con JS al final -->
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENEFICIOS / VALOR ────────────────────────── -->
+<section class="py-24 border-y border-ink-200 bg-gradient-to-b from-transparent to-primary-900/5">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">¿Por qué pagar por skills?</h2>
+    <p class="text-center text-ink-600 text-xl mb-16">Comparado con las alternativas reales</p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-ink-200">
+            <th class="py-4 text-ink-600 font-medium text-sm uppercase tracking-wider">Necesidad</th>
+            <th class="py-4 text-ink-600 font-medium text-sm uppercase tracking-wider">Contratar agencia</th>
+            <th class="py-4 text-ink-600 font-medium text-sm uppercase tracking-wider">Cursos online</th>
+            <th class="py-4 text-primary-400 font-bold text-sm uppercase tracking-wider">12-Skills Pro</th>
+          </tr>
+        </thead>
+        <tbody class="text-ink-800">
+          <tr class="border-b border-white/5">
+            <td class="py-4 font-medium">Branding + tokens</td>
+            <td class="py-4">$2k-5k · 2 semanas</td>
+            <td class="py-4">$300 · meses</td>
+            <td class="py-4 text-primary-700 font-semibold">2 horas</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="py-4 font-medium">Landing high-converting</td>
+            <td class="py-4">$3k-7k · 3 semanas</td>
+            <td class="py-4">$200 · semanas</td>
+            <td class="py-4 text-primary-700 font-semibold">90 min</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="py-4 font-medium">Pitch deck YC-style</td>
+            <td class="py-4">$2k-4k · 2 semanas</td>
+            <td class="py-4">$150 · semanas</td>
+            <td class="py-4 text-primary-700 font-semibold">3 horas</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="py-4 font-medium">SaaS Next.js + Stripe</td>
+            <td class="py-4">$10k-25k · 6 semanas</td>
+            <td class="py-4">$500 · meses</td>
+            <td class="py-4 text-primary-700 font-semibold">1 día</td>
+          </tr>
+          <tr class="border-b border-white/5">
+            <td class="py-4 font-medium">Funnel + emails (7 días)</td>
+            <td class="py-4">$3k-6k · 2 semanas</td>
+            <td class="py-4">$400 · semanas</td>
+            <td class="py-4 text-primary-700 font-semibold">3 horas</td>
+          </tr>
+          <tr>
+            <td class="py-4 font-medium">SEO content engine</td>
+            <td class="py-4">$2k/mes recurring</td>
+            <td class="py-4">$300 · meses</td>
+            <td class="py-4 text-primary-700 font-semibold">Built-in</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="border-t-2 border-ink-200 font-bold text-lg">
+            <td class="py-6 text-white">TOTAL para lanzar un negocio</td>
+            <td class="py-6 text-accent-600">$22k-52k</td>
+            <td class="py-6 text-accent-600">$2.150 + ~9 meses</td>
+            <td class="py-6 text-primary-700">$297 + 1 semana</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRICING ───────────────────────────────────── -->
+<section id="pricing" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <div class="inline-block px-4 py-1 rounded-full bg-primary-100 text-primary-700 text-sm font-semibold mb-6">PRECIO LANZAMIENTO</div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Una vez. Tuyo de por vida.</h2>
+      <p class="text-xl text-ink-600">Sin suscripciones. Sin renovaciones. Updates incluidos 12 meses.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- SINGLE -->
+      <div class="p-8 rounded-2xl border border-ink-200 bg-white">
+        <div class="flex justify-between items-start mb-6">
+          <div>
+            <h3 class="text-2xl font-bold">Single Skill</h3>
+            <p class="text-ink-600 text-sm mt-1">Para casos puntuales</p>
+          </div>
+        </div>
+        <div class="mb-8">
+          <span class="text-5xl font-black">$97</span>
+          <span class="text-ink-600">lifetime</span>
+        </div>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-green-400 flex-shrink-0"></i> 1 skill a elegir</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-green-400 flex-shrink-0"></i> Bilingüe ES + EN</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-green-400 flex-shrink-0"></i> Scripts + templates</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-green-400 flex-shrink-0"></i> Updates 12 meses</li>
+        </ul>
+        <button onclick="openWaitlist()" class="w-full py-3 border border-ink-200 rounded-xl font-semibold hover:bg-white transition">
+          Reservar acceso
+        </button>
+      </div>
+
+      <!-- BUNDLE (recomendado) -->
+      <div class="p-8 rounded-2xl border-2 border-primary-500 bg-gradient-to-b from-primary-100 to-transparent relative glow scale-105">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Más Popular</span>
+        <div class="mb-6">
+          <h3 class="text-2xl font-bold">12-Skills Pro Bundle</h3>
+          <p class="text-ink-600 text-sm mt-1">Para founders y agencias</p>
+        </div>
+        <div class="mb-2">
+          <span class="text-5xl font-black">$297</span>
+          <span class="text-ink-600">lifetime</span>
+        </div>
+        <p class="text-sm text-ink-600/70 line-through mb-8">Precio normal: $497</p>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> Las <strong class="text-white">12 skills</strong> completas</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> Bilingüe ES + EN</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> 200+ archivos productivos</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> Slash commands rápidos</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> Updates de por vida</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> Comunidad Discord</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-primary-400 flex-shrink-0"></i> Garantía 30 días</li>
+        </ul>
+        <button onclick="openWaitlist()" class="w-full py-3.5 bg-white text-black rounded-xl font-bold hover:bg-slate-100 transition">
+          Reservar mi acceso →
+        </button>
+      </div>
+
+      <!-- FOUNDERS -->
+      <div class="p-8 rounded-2xl border border-accent-500/30 bg-gradient-to-b from-accent-500/10 to-transparent">
+        <div class="mb-6">
+          <h3 class="text-2xl font-bold">Founders Pack</h3>
+          <p class="text-ink-600 text-sm mt-1">Bundle + acompañamiento</p>
+        </div>
+        <div class="mb-8">
+          <span class="text-5xl font-black">$497</span>
+          <span class="text-ink-600">lifetime</span>
+        </div>
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-accent-500 flex-shrink-0"></i> Todo del Bundle</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-accent-500 flex-shrink-0"></i> <strong class="text-white">1h call 1-a-1</strong> con Jorge</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-accent-500 flex-shrink-0"></i> Plan personalizado</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-accent-500 flex-shrink-0"></i> Acceso a próximas skills</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 text-accent-500 flex-shrink-0"></i> Email directo prioritario</li>
+        </ul>
+        <button onclick="openWaitlist()" class="w-full py-3 border border-accent-500/50 text-accent-500 rounded-xl font-semibold hover:bg-accent-500/10 transition">
+          Reservar Founders Pack
+        </button>
+      </div>
+    </div>
+
+    <p class="text-center text-sm text-ink-600/70 mt-8">
+      💳 Pago único · Garantía 30 días sin preguntas · IVA EU incluido
+    </p>
+  </div>
+</section>
+
+<!-- ─── FAQ ───────────────────────────────────────── -->
+<section id="faq" class="py-24 border-t border-white/5">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">Preguntas frecuentes</h2>
+
+    <div class="space-y-3" x-data="{ open: 0 }">
+      <div class="bg-white border border-ink-200 rounded-xl overflow-hidden">
+        <button @click="open = open === 1 ? 0 : 1" class="w-full text-left p-5 flex justify-between items-center font-semibold">
+          <span>¿Necesito ser developer para usarlo?</span>
+          <i :class="open === 1 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 1" x-collapse class="px-5 pb-5 text-ink-600">
+          No. Las skills te guían con preguntas. Las técnicas (SaaS, agentes IA, deploy) se entienden mejor con base técnica, pero las de branding, customer voice, copywriting, pitch deck, growth y SEO son no-code friendly.
+        </div>
+      </div>
+
+      <div class="bg-white border border-ink-200 rounded-xl overflow-hidden">
+        <button @click="open = open === 2 ? 0 : 2" class="w-full text-left p-5 flex justify-between items-center font-semibold">
+          <span>¿Cómo se instala?</span>
+          <i :class="open === 2 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 2" x-collapse class="px-5 pb-5 text-ink-600">
+          Descargas un .zip tras la compra, lo descomprimes en <code class="text-primary-700">~/.claude/plugins/</code> y reinicias Claude Code. Documentación paso a paso para Windows, macOS y Linux incluida. Si tienes problemas, soporte directo.
+        </div>
+      </div>
+
+      <div class="bg-white border border-ink-200 rounded-xl overflow-hidden">
+        <button @click="open = open === 3 ? 0 : 3" class="w-full text-left p-5 flex justify-between items-center font-semibold">
+          <span>¿Funciona en español e inglés?</span>
+          <i :class="open === 3 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 3" x-collapse class="px-5 pb-5 text-ink-600">
+          Sí, las 12 skills son nativamente bilingües. Claude detecta automáticamente el idioma de tu mensaje y responde aplicando los frameworks en ese idioma.
+        </div>
+      </div>
+
+      <div class="bg-white border border-ink-200 rounded-xl overflow-hidden">
+        <button @click="open = open === 4 ? 0 : 4" class="w-full text-left p-5 flex justify-between items-center font-semibold">
+          <span>¿Y si no me funciona?</span>
+          <i :class="open === 4 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 4" x-collapse class="px-5 pb-5 text-ink-600">
+          Garantía 30 días sin preguntas: si en 30 días no te aporta valor, devolución del 100%. Un email basta.
+        </div>
+      </div>
+
+      <div class="bg-white border border-ink-200 rounded-xl overflow-hidden">
+        <button @click="open = open === 5 ? 0 : 5" class="w-full text-left p-5 flex justify-between items-center font-semibold">
+          <span>¿Por qué $297 si Claude ya viene con skills?</span>
+          <i :class="open === 5 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 5" x-collapse class="px-5 pb-5 text-ink-600">
+          Las skills oficiales de Anthropic cubren tareas técnicas generales. <strong class="text-white">12-Skills Pro está específicamente diseñado para founders y consultores que lanzan negocios digitales</strong>: cada skill es un experto vertical con frameworks probados, scripts ejecutables, templates listos y conocimiento de dominio. Compara $297 vs contratar 12 consultores especializados ($30-50k/año).
+        </div>
+      </div>
+
+      <div class="bg-white border border-ink-200 rounded-xl overflow-hidden">
+        <button @click="open = open === 6 ? 0 : 6" class="w-full text-left p-5 flex justify-between items-center font-semibold">
+          <span>¿Habrá más skills en el futuro?</span>
+          <i :class="open === 6 ? 'rotate-180' : ''" class="transition" data-lucide="chevron-down"></i>
+        </button>
+        <div x-show="open === 6" x-collapse class="px-5 pb-5 text-ink-600">
+          Sí. El bundle incluye 12 meses de updates con nuevas skills. Las próximas en roadmap: video-skill, data-skill, ads-skill, cold-outreach. Tus actualizaciones son automáticas.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─────────────────────────────────── -->
+<section class="py-32 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-primary-100 to-accent-100"></div>
+  <div class="max-w-4xl mx-auto px-6 text-center relative">
+    <h2 class="text-4xl md:text-6xl font-black mb-6 tracking-tight">¿Listo para tener<br>tu studio completo?</h2>
+    <p class="text-xl text-ink-800 mb-10 max-w-2xl mx-auto">
+      Únete a la lista de espera y entra primero al lanzamiento con precio early bird.
+    </p>
+    <button onclick="openWaitlist()" class="bg-white text-black px-10 py-5 rounded-2xl font-bold text-xl hover:bg-slate-100 transition glow">
+      Reservar mi acceso →
+    </button>
+    <p class="text-sm text-ink-600/70 mt-6">200+ founders ya en lista · Acceso prioritario · Sin compromiso</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────── -->
+<footer class="py-12 border-t border-ink-200">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-4 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-black text-white">12</div>
+          <span class="font-bold">Skills Pro</span>
+        </div>
+        <p class="text-ink-600">Tu studio completo dentro de Claude Code. Bilingüe ES + EN.</p>
+      </div>
+      <div>
+        <p class="font-semibold mb-3">Producto</p>
+        <ul class="space-y-2 text-ink-600">
+          <li><a href="#skills" class="hover:text-white">Las 12 skills</a></li>
+          <li><a href="#pricing" class="hover:text-white">Precios</a></li>
+          <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold mb-3">Empresa</p>
+        <ul class="space-y-2 text-ink-600">
+          <li><a href="#" class="hover:text-white">Sobre Jorge</a></li>
+          <li><a href="mailto:Aguirre_coslada@hotmail.com" class="hover:text-white">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold mb-3">Legal</p>
+        <ul class="space-y-2 text-ink-600">
+          <li><a href="#" class="hover:text-white">Términos</a></li>
+          <li><a href="#" class="hover:text-white">Privacidad</a></li>
+          <li><a href="#" class="hover:text-white">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-ink-200 mt-12 pt-8 text-center text-sm text-ink-600/70">
+      © 2026 12-Skills Pro · Made by Jorge Aguirre · Demo version
+    </div>
+  </div>
+</footer>
+
+<!-- ─── WAITLIST MODAL ────────────────────────────── -->
+<div id="waitlistModal" class="fixed inset-0 z-[100] bg-ink-900/60 backdrop-blur-xl hidden items-center justify-center p-4" onclick="if(event.target===this)closeWaitlist()">
+  <div class="bg-gradient-to-br from-slate-900 to-black border border-ink-200 rounded-3xl p-8 max-w-md w-full relative">
+    <button onclick="closeWaitlist()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-ink-200 flex items-center justify-center hover:bg-white/10">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+    <div class="text-center mb-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center">
+        <i data-lucide="rocket" class="w-8 h-8 text-white"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-2">Reserva tu acceso</h3>
+      <p class="text-ink-600 text-sm">Te avisamos cuando abramos. Acceso prioritario + descuento de lanzamiento.</p>
+    </div>
+
+    <div id="waitlistForm">
+      <input type="email" id="emailInput" placeholder="tu@email.com" class="w-full px-4 py-3.5 bg-white border border-ink-200 rounded-xl text-white placeholder-slate-500 focus:border-primary-500 focus:outline-none mb-3" required>
+      <select id="interestInput" class="w-full px-4 py-3.5 bg-white border border-ink-200 rounded-xl text-white focus:border-primary-500 focus:outline-none mb-3">
+        <option value="">¿Qué te interesa más?</option>
+        <option value="bundle">Bundle completo (12 skills)</option>
+        <option value="single">1-2 skills puntuales</option>
+        <option value="founders">Founders Pack (con call)</option>
+        <option value="agency">Agency / white-label</option>
+      </select>
+      <button onclick="submitWaitlist()" class="w-full py-3.5 bg-white text-black rounded-xl font-bold hover:bg-slate-100 transition">
+        Reservar →
+      </button>
+      <p class="text-xs text-ink-600/70 mt-4 text-center">Sin spam. Solo te avisamos cuando lancemos. Cancela cuando quieras.</p>
+    </div>
+
+    <div id="waitlistSuccess" class="hidden text-center py-6">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-green-500/20 flex items-center justify-center">
+        <i data-lucide="check" class="w-8 h-8 text-green-400"></i>
+      </div>
+      <h4 class="text-xl font-bold mb-2">¡Estás dentro!</h4>
+      <p class="text-ink-600 mb-6">Te avisaremos en cuanto abramos el acceso, con tu descuento de early bird.</p>
+      <a href="dashboard.html" class="inline-block px-6 py-3 bg-primary-500 text-white rounded-xl font-semibold hover:bg-primary-600 transition">
+        Ver vista previa del dashboard →
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SCRIPTS ───────────────────────────────────── -->
+<script>
+const SKILLS = [
+  { id: 'ai-agent-builder', icon: '🤖', cat: 'AI · Agents', name: 'AI Agent Builder', desc: 'Construye agentes IA de producción: tool use, RAG, memoria, guardrails, evals y deploy.', tags: ['anthropic', 'rag', 'tools'] },
+  { id: 'automation-forge', icon: '⚡', cat: 'Automation', name: 'Automation Forge', desc: 'Automatizaciones en n8n, Make, Zapier o código. ROI calculator + error handling.', tags: ['n8n', 'zapier', 'webhook'] },
+  { id: 'brand-identity-lab', icon: '🎨', cat: 'Design · Branding', name: 'Brand Identity Lab', desc: 'Identidad de marca completa: posicionamiento, naming, paleta WCAG, tipografía, tokens.', tags: ['branding', 'naming', 'tokens'] },
+  { id: 'customer-voice', icon: '🎤', cat: 'Research', name: 'Customer Voice', desc: 'Investigación de cliente: Mom Test, JTBD, personas data-driven, review mining.', tags: ['jtbd', 'mom-test', 'persona'] },
+  { id: 'funnel-copy-architect', icon: '✍️', cat: 'Marketing · Copy', name: 'Funnel Copy Architect', desc: 'Embudos de venta con copywriting probado: AIDA, PAS, StoryBrand, BAB. Email + VSL + sales pages.', tags: ['copy', 'funnel', 'vsl'] },
+  { id: 'landing-page-pro', icon: '🌐', cat: 'Marketing · Web', name: 'Landing Page Pro', desc: 'Landing pages de alta conversión: HTML + Tailwind, CRO probado, mobile-first, deploy en 1 minuto.', tags: ['landing', 'cro', 'html'] },
+  { id: 'mvp-blueprint', icon: '🚀', cat: 'Product · MVP', name: 'MVP Blueprint', desc: 'MVP lanzable en 7 días: Moscow brutal, stack, roadmap día a día, scaffolding completo.', tags: ['mvp', 'scoping', 'lean'] },
+  { id: 'pitch-deck-master', icon: '📊', cat: 'Fundraising', name: 'Pitch Deck Master', desc: 'Decks YC/Sequoia que cierran rondas. 11 slides + narrativa + red flags VC.', tags: ['pitch', 'investor', 'seed'] },
+  { id: 'saas-starter-kit', icon: '🛠️', cat: 'Engineering · SaaS', name: 'SaaS Starter Kit', desc: 'SaaS funcional en una sesión: Next.js 14 + Supabase + Stripe + Resend + Vercel.', tags: ['nextjs', 'supabase', 'stripe'] },
+  { id: 'seo-content-machine', icon: '📝', cat: 'Marketing · SEO', name: 'SEO Content Machine', desc: 'Contenido SEO que rankea Y convierte. Clusters topicales, briefs, schema markup.', tags: ['seo', 'content', 'google'] },
+  { id: 'ship-it', icon: '🚢', cat: 'Engineering · Deploy', name: 'Ship It', desc: 'Del localhost a producción: hosting, DB, DNS, email, analytics, monitoring, CI/CD, legales.', tags: ['deploy', 'vercel', 'dns'] },
+  { id: 'viral-growth-lab', icon: '📈', cat: 'Growth', name: 'Viral Growth Lab', desc: 'Loops de crecimiento, referrals, PLG y experimentos ICE. K-factor calculator incluido.', tags: ['growth', 'k-factor', 'plg'] },
+];
+
+function renderSkills() {
+  const grid = document.getElementById('skills-grid');
+  grid.innerHTML = SKILLS.map(s => `
+    <div class="skill-card p-6 rounded-2xl border border-ink-200 cursor-pointer">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="text-3xl">${s.icon}</div>
+        <div>
+          <div class="text-xs text-ink-600/70 uppercase tracking-wider font-semibold mb-0.5">${s.cat}</div>
+          <h3 class="font-bold text-lg">${s.name}</h3>
+        </div>
+      </div>
+      <p class="text-ink-600 text-sm mb-4 leading-relaxed">${s.desc}</p>
+      <div class="flex flex-wrap gap-1.5">
+        ${s.tags.map(t => `<span class="text-[10px] px-2 py-0.5 bg-white rounded font-mono text-ink-600">${t}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function openWaitlist() {
+  const m = document.getElementById('waitlistModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeWaitlist() {
+  const m = document.getElementById('waitlistModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function submitWaitlist() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = '#ef4444';
+    return;
+  }
+  // DEMO: aquí iría fetch a tu backend (Formspree, ConvertKit, Supabase, etc.)
+  // Por ahora, mostrar éxito local + guardar en localStorage para demo
+  const entries = JSON.parse(localStorage.getItem('waitlist') || '[]');
+  entries.push({ email, interest: document.getElementById('interestInput').value, date: new Date().toISOString() });
+  localStorage.setItem('waitlist', JSON.stringify(entries));
+
+  document.getElementById('waitlistForm').classList.add('hidden');
+  document.getElementById('waitlistSuccess').classList.remove('hidden');
+}
+
+renderSkills();
+lucide.createIcons();
+</script>
+
+<!-- AI Neural Network Background Script -->
+<script src="../shared/ai-bg.js"></script>
+
+</body>
+</html>

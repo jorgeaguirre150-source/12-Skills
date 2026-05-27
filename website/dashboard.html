@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · 12-Skills Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          primary: { 100: '#e8efe8', 300: '#a8c0a8', 500: '#7a9e7a', 600: '#6b8b6b', 700: '#5a7a5a' },
+          accent: { 100: '#f4ead8', 500: '#c8a882', 600: '#b09068' },
+          ink: { 50: '#faf8f3', 100: '#f4f0e6', 200: '#e8e3d8', 600: '#6b6b6b', 800: '#3d3d3d', 900: '#2a2a2a' }
+        },
+        fontFamily: { sans: ['Inter'], display: ['Fraunces', 'serif'], mono: ['JetBrains Mono'] }
+      }
+    }
+  };
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { background: #faf8f3; color: #2a2a2a; font-family: 'Inter', sans-serif; }
+  .skill-row { transition: all 0.2s; }
+  .skill-row:hover { background: rgba(122, 158, 122, 0.06); }
+  .code-block { font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ─── NAV ─────────────────────────────────────── -->
+<nav class="border-b border-ink-200 bg-white/90 backdrop-blur-xl sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-black text-white">12</div>
+      <div>
+        <span class="font-bold">Skills Pro</span>
+        <span class="text-xs text-ink-600/70 ml-2">Dashboard</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="text-sm text-ink-600 hover:text-white">Landing</a>
+      <button class="flex items-center gap-2 px-3 py-2 rounded-lg border border-ink-200 hover:bg-white transition">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-primary-500 to-accent-500"></div>
+        <span class="text-sm hidden sm:inline">Jorge</span>
+        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="max-w-7xl mx-auto px-6 py-12">
+
+  <!-- ─── WELCOME ─────────────────────────────────── -->
+  <section class="mb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="text-primary-400 font-semibold text-sm mb-2">👋 ¡Bienvenido!</p>
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight">Tu studio está listo</h1>
+        <p class="text-ink-600 mt-2">12 skills instaladas · Bilingüe ES + EN · Updates de por vida</p>
+      </div>
+      <div class="flex gap-3">
+        <button class="px-4 py-2.5 border border-ink-200 rounded-xl font-semibold text-sm hover:bg-white transition flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          Guía de instalación
+        </button>
+        <button class="px-4 py-2.5 bg-white text-black rounded-xl font-semibold text-sm hover:bg-slate-100 transition flex items-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Descargar todo (ZIP)
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="p-4 rounded-xl border border-ink-200 bg-white">
+        <div class="text-2xl font-black">12</div>
+        <div class="text-xs text-ink-600 uppercase tracking-wider">Skills activas</div>
+      </div>
+      <div class="p-4 rounded-xl border border-ink-200 bg-white">
+        <div class="text-2xl font-black">200+</div>
+        <div class="text-xs text-ink-600 uppercase tracking-wider">Archivos productivos</div>
+      </div>
+      <div class="p-4 rounded-xl border border-ink-200 bg-white">
+        <div class="text-2xl font-black">2</div>
+        <div class="text-xs text-ink-600 uppercase tracking-wider">Idiomas (ES + EN)</div>
+      </div>
+      <div class="p-4 rounded-xl border border-ink-200 bg-white">
+        <div class="text-2xl font-black text-green-400">∞</div>
+        <div class="text-xs text-ink-600 uppercase tracking-wider">Updates lifetime</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── INSTALACIÓN RÁPIDA ──────────────────────── -->
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+      <i data-lucide="zap" class="w-6 h-6 text-accent-500"></i>
+      Instalación rápida (3 pasos)
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="p-5 rounded-2xl border border-ink-200 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-primary-500/20 flex items-center justify-center text-primary-400 font-black mb-3">1</div>
+        <h3 class="font-bold mb-2">Descarga el ZIP</h3>
+        <p class="text-sm text-ink-600">Botón arriba a la derecha. ~5MB. Contiene los 12 plugins listos.</p>
+      </div>
+      <div class="p-5 rounded-2xl border border-ink-200 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-primary-500/20 flex items-center justify-center text-primary-400 font-black mb-3">2</div>
+        <h3 class="font-bold mb-2">Descomprime en tu Claude</h3>
+        <p class="text-sm text-ink-600 mb-3">Extrae los plugins en:</p>
+        <code class="code-block text-xs px-2 py-1 bg-ink-100 rounded text-primary-300">~/.claude/plugins/</code>
+      </div>
+      <div class="p-5 rounded-2xl border border-ink-200 bg-white">
+        <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400 font-black mb-3">3</div>
+        <h3 class="font-bold mb-2">Reinicia Claude Code</h3>
+        <p class="text-sm text-ink-600">Cierra y vuelve a abrir. Las 12 skills se activan automáticamente.</p>
+      </div>
+    </div>
+
+    <div class="mt-4 p-4 rounded-xl border border-primary-500/30 bg-primary-500/5 flex items-start gap-3">
+      <i data-lucide="info" class="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5"></i>
+      <p class="text-sm text-ink-800">
+        <strong class="text-white">Pro tip:</strong> usa nuestro <a href="#" class="text-primary-400 underline">instalador automático</a> (script bash) que detecta tu OS y configura todo en 30 segundos.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── BÚSQUEDA + FILTROS ─────────────────────── -->
+  <section class="mb-6 flex flex-col md:flex-row gap-3">
+    <div class="flex-1 relative">
+      <i data-lucide="search" class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-ink-600/70"></i>
+      <input type="text" id="searchInput" oninput="renderSkills()" placeholder="Busca por nombre, descripción, comando o tag..." class="w-full pl-12 pr-4 py-3 bg-white border border-ink-200 rounded-xl focus:border-primary-500 focus:outline-none">
+    </div>
+    <div class="flex gap-2 overflow-x-auto" id="catFilters">
+      <button class="px-4 py-2 rounded-xl bg-primary-500 text-white text-sm font-semibold whitespace-nowrap" data-cat="all">Todas</button>
+      <button class="px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100" data-cat="ai">AI</button>
+      <button class="px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100" data-cat="product">Producto</button>
+      <button class="px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100" data-cat="design">Diseño</button>
+      <button class="px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100" data-cat="marketing">Marketing</button>
+      <button class="px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100" data-cat="engineering">Engineering</button>
+      <button class="px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100" data-cat="growth">Growth</button>
+    </div>
+  </section>
+
+  <!-- ─── SKILLS LIST ─────────────────────────────── -->
+  <section class="rounded-2xl border border-ink-200 overflow-hidden">
+    <div class="bg-white px-6 py-3 border-b border-ink-200 grid grid-cols-12 gap-4 text-xs uppercase tracking-wider text-ink-600/70 font-semibold">
+      <div class="col-span-5">Skill</div>
+      <div class="col-span-3 hidden md:block">Comando</div>
+      <div class="col-span-2 hidden md:block">Archivos</div>
+      <div class="col-span-2 text-right">Acciones</div>
+    </div>
+    <div id="skillsList"></div>
+  </section>
+
+  <!-- ─── SOPORTE ─────────────────────────────────── -->
+  <section class="mt-12 grid md:grid-cols-3 gap-4">
+    <div class="p-6 rounded-2xl border border-ink-200 bg-white">
+      <i data-lucide="message-square" class="w-8 h-8 text-primary-400 mb-3"></i>
+      <h3 class="font-bold mb-1">Comunidad Discord</h3>
+      <p class="text-sm text-ink-600 mb-4">Únete a otros founders que usan 12-Skills Pro. Q&A, tips, casos de éxito.</p>
+      <button class="text-primary-400 text-sm font-semibold hover:underline">Entrar →</button>
+    </div>
+    <div class="p-6 rounded-2xl border border-ink-200 bg-white">
+      <i data-lucide="book-open" class="w-8 h-8 text-accent-500 mb-3"></i>
+      <h3 class="font-bold mb-1">Docs completas</h3>
+      <p class="text-sm text-ink-600 mb-4">Guías paso a paso para cada skill, troubleshooting, casos de uso reales.</p>
+      <button class="text-accent-500 text-sm font-semibold hover:underline">Ver docs →</button>
+    </div>
+    <div class="p-6 rounded-2xl border border-ink-200 bg-white">
+      <i data-lucide="mail" class="w-8 h-8 text-green-400 mb-3"></i>
+      <h3 class="font-bold mb-1">Email directo</h3>
+      <p class="text-sm text-ink-600 mb-4">Respuesta en menos de 24h. Bugs, feature requests, soporte.</p>
+      <a href="mailto:Aguirre_coslada@hotmail.com" class="text-green-400 text-sm font-semibold hover:underline">Contactar →</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ─── MODAL DETALLE ───────────────────────────── -->
+<div id="detailModal" class="fixed inset-0 z-[100] bg-ink-900/60 backdrop-blur-xl hidden items-start justify-center p-4 overflow-y-auto" onclick="if(event.target===this)closeDetail()">
+  <div class="bg-gradient-to-br from-slate-900 to-black border border-ink-200 rounded-3xl p-8 max-w-3xl w-full mt-12 relative">
+    <button onclick="closeDetail()" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-ink-200 flex items-center justify-center hover:bg-ink-100 z-10">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ─── TOAST ────────────────────────────────────── -->
+<div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 translate-y-full bg-green-500 text-white px-6 py-3 rounded-full font-semibold transition-transform duration-300">
+  ✓ Copiado al portapapeles
+</div>
+
+<script>
+const SKILLS = [
+  { id: 'ai-agent-builder', icon: '🤖', cat: 'ai', catLabel: 'AI · Agents', name: 'AI Agent Builder', desc: 'Construye agentes IA de producción con tool use, RAG, memoria, guardrails, evals y deploy.', command: '/agent', files: 19, tags: ['anthropic', 'rag', 'tools', 'eval', 'guardrails'], samplePrompt: 'Quiero un agente IA para atención al cliente de mi SaaS de email marketing. Empieza por la Fase 1 (Definición).' },
+  { id: 'automation-forge', icon: '⚡', cat: 'engineering', catLabel: 'Automation', name: 'Automation Forge', desc: 'Automatizaciones en n8n, Make, Zapier o código que sobreviven en producción. ROI + error handling + idempotency.', command: '/automate', files: 12, tags: ['n8n', 'make', 'zapier', 'webhook'], samplePrompt: 'Quiero automatizar el flujo de leads de Typeform a HubSpot con enriquecimiento de Clearbit. Empieza calculando ROI.' },
+  { id: 'brand-identity-lab', icon: '🎨', cat: 'design', catLabel: 'Design · Branding', name: 'Brand Identity Lab', desc: 'Identidad de marca completa: posicionamiento, naming, paleta WCAG, tipografía, tokens CSS + Tailwind.', command: '/brand', files: 10, tags: ['branding', 'naming', 'tokens', 'tailwind'], samplePrompt: 'Estoy lanzando una herramienta SaaS para coaches que venden cursos con IA. Empieza por el posicionamiento.' },
+  { id: 'customer-voice', icon: '🎤', cat: 'product', catLabel: 'Research', name: 'Customer Voice', desc: 'Investigación de cliente: Mom Test, JTBD, personas data-driven, review mining sin entrevistas.', command: '/research', files: 10, tags: ['jtbd', 'mom-test', 'persona', 'validation'], samplePrompt: 'Quiero investigar a fondo a founders SaaS pre-PMF con <$10k MRR. Empieza por hipótesis falsables.' },
+  { id: 'funnel-copy-architect', icon: '✍️', cat: 'marketing', catLabel: 'Marketing · Copy', name: 'Funnel Copy Architect', desc: 'Embudos de venta con copywriting probado: AIDA, PAS, StoryBrand, BAB. VSL + email + sales pages.', command: '/funnel', files: 7, tags: ['copy', 'funnel', 'vsl', 'email'], samplePrompt: 'Necesito un funnel para vender mi curso de IA para freelancers de $497. Sugiéreme cuál de los 3 funnels maestros encaja.' },
+  { id: 'landing-page-pro', icon: '🌐', cat: 'marketing', catLabel: 'Marketing · Web', name: 'Landing Page Pro', desc: 'Landing pages de alta conversión: HTML + Tailwind, CRO probado, mobile-first, deploy en 1 minuto.', command: '/landing', files: 6, tags: ['landing', 'cro', 'html', 'tailwind'], samplePrompt: 'Quiero una landing para captar leads para mi curso de IA con descarga gratis de PDF. Empieza por las 5 preguntas.' },
+  { id: 'mvp-blueprint', icon: '🚀', cat: 'product', catLabel: 'Product · MVP', name: 'MVP Blueprint', desc: 'MVP lanzable en 7 días: Moscow brutal, decisión de stack, roadmap día a día, scaffolding completo.', command: '/mvp', files: 8, tags: ['mvp', 'moscow', 'scoping', 'lean'], samplePrompt: 'Tengo una idea: plataforma para que coaches vendan cursos con IA personalizada. Empieza por el Interrogatorio de scope.' },
+  { id: 'pitch-deck-master', icon: '📊', cat: 'product', catLabel: 'Fundraising', name: 'Pitch Deck Master', desc: 'Decks YC/Sequoia que cierran rondas. 11 slides + narrativa + red flags VC.', command: '/deck', files: 6, tags: ['pitch', 'investor', 'seed', 'vc'], samplePrompt: 'Estoy levantando $1.5M pre-seed para mi SaaS de AI agents. Pregúntame por la tracción y empieza la estructura.' },
+  { id: 'saas-starter-kit', icon: '🛠️', cat: 'engineering', catLabel: 'Engineering · SaaS', name: 'SaaS Starter Kit', desc: 'SaaS funcional en una sesión: Next.js 14 + Supabase + Stripe + Resend + Vercel.', command: '/saas', files: 8, tags: ['nextjs', 'supabase', 'stripe', 'resend'], samplePrompt: 'Quiero un SaaS con suscripción para agendar reuniones con IA, 3 planes desde $29/mo. Empieza por las 5 preguntas.' },
+  { id: 'seo-content-machine', icon: '📝', cat: 'marketing', catLabel: 'Marketing · SEO', name: 'SEO Content Machine', desc: 'Contenido SEO que rankea Y convierte. Clusters topicales, briefs, schema, calendario editorial.', command: '/seo', files: 6, tags: ['seo', 'content', 'cluster', 'schema'], samplePrompt: 'Mi nicho es email marketing para Shopify. Empieza por el cluster topical y plan editorial 12 semanas.' },
+  { id: 'ship-it', icon: '🚢', cat: 'engineering', catLabel: 'Engineering · Deploy', name: 'Ship It', desc: 'Del localhost a producción: hosting, DB, DNS, email, analytics, monitoring, CI/CD, legales, launch.', command: '/ship', files: 7, tags: ['deploy', 'vercel', 'dns', 'ssl'], samplePrompt: 'Tengo una Next.js app con Supabase lista en localhost. Quiero llevarla a producción esta semana. Recorre los 10 bloques.' },
+  { id: 'viral-growth-lab', icon: '📈', cat: 'growth', catLabel: 'Growth', name: 'Viral Growth Lab', desc: 'Loops de crecimiento, referrals, PLG y experimentos ICE. K-factor calculator incluido.', command: '/growth', files: 6, tags: ['growth', 'k-factor', 'plg', 'retention'], samplePrompt: 'Mi producto es un SaaS B2B con 500 users y $5k MRR. Pregúntame las 6 preguntas para identificar mi loop principal.' },
+];
+
+let activeCat = 'all';
+
+function renderSkills() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = SKILLS.filter(s => {
+    if (activeCat !== 'all' && s.cat !== activeCat) return false;
+    if (search && !`${s.name} ${s.desc} ${s.command} ${s.tags.join(' ')}`.toLowerCase().includes(search)) return false;
+    return true;
+  });
+
+  const list = document.getElementById('skillsList');
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="p-12 text-center text-ink-600/70">No hay skills que coincidan con tu búsqueda</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(s => `
+    <div class="skill-row px-6 py-4 border-b border-ink-100 last:border-0 grid grid-cols-12 gap-4 items-center cursor-pointer" onclick="openDetail('${s.id}')">
+      <div class="col-span-12 md:col-span-5 flex items-center gap-3">
+        <div class="text-2xl flex-shrink-0">${s.icon}</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 class="font-bold">${s.name}</h3>
+            <span class="text-[10px] uppercase tracking-wider text-ink-600/70 font-mono">${s.catLabel}</span>
+          </div>
+          <p class="text-sm text-ink-600 truncate">${s.desc}</p>
+        </div>
+      </div>
+      <div class="col-span-3 hidden md:block">
+        <code class="code-block text-xs px-2 py-1 bg-primary-500/10 text-primary-300 rounded">${s.command}</code>
+      </div>
+      <div class="col-span-2 hidden md:block text-sm text-ink-600">${s.files} archivos</div>
+      <div class="col-span-12 md:col-span-2 flex gap-2 justify-end">
+        <button onclick="event.stopPropagation(); copyPrompt('${s.id}')" class="px-3 py-1.5 rounded-lg border border-ink-200 hover:bg-ink-100 transition text-xs flex items-center gap-1.5">
+          <i data-lucide="clipboard" class="w-3 h-3"></i>
+          <span class="hidden sm:inline">Copiar</span>
+        </button>
+        <button class="px-3 py-1.5 rounded-lg bg-primary-500 hover:bg-primary-600 transition text-xs flex items-center gap-1.5 text-white">
+          <i data-lucide="external-link" class="w-3 h-3"></i>
+          <span class="hidden sm:inline">Abrir</span>
+        </button>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function openDetail(id) {
+  const s = SKILLS.find(x => x.id === id);
+  const m = document.getElementById('detailModal');
+  document.getElementById('detailContent').innerHTML = `
+    <div class="flex items-start gap-4 mb-6">
+      <div class="text-5xl">${s.icon}</div>
+      <div>
+        <div class="text-xs uppercase tracking-wider text-ink-600/70 mb-1">${s.catLabel}</div>
+        <h2 class="text-3xl font-bold mb-2">${s.name}</h2>
+        <p class="text-ink-600">${s.desc}</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <div class="p-3 rounded-xl bg-white border border-ink-200">
+        <div class="text-xs text-ink-600/70 uppercase tracking-wider mb-1">Comando</div>
+        <code class="code-block text-primary-300 font-bold">${s.command}</code>
+      </div>
+      <div class="p-3 rounded-xl bg-white border border-ink-200">
+        <div class="text-xs text-ink-600/70 uppercase tracking-wider mb-1">Archivos</div>
+        <div class="font-bold">${s.files}</div>
+      </div>
+      <div class="p-3 rounded-xl bg-white border border-ink-200">
+        <div class="text-xs text-ink-600/70 uppercase tracking-wider mb-1">Idiomas</div>
+        <div class="font-bold">ES + EN</div>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <div class="text-xs uppercase tracking-wider text-ink-600/70 mb-2 font-semibold">Prompt de ejemplo (click para copiar)</div>
+      <div onclick="copyText('${s.samplePrompt.replace(/'/g, "\\'")}')"  class="code-block p-4 bg-ink-100 rounded-xl border border-ink-200 hover:border-primary-500 cursor-pointer text-sm text-ink-800 transition">
+        ${s.samplePrompt}
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <div class="text-xs uppercase tracking-wider text-ink-600/70 mb-2 font-semibold">Tags</div>
+      <div class="flex flex-wrap gap-2">
+        ${s.tags.map(t => `<span class="code-block text-xs px-3 py-1 bg-white rounded-full text-ink-600">${t}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <div class="text-xs uppercase tracking-wider text-ink-600/70 mb-2 font-semibold">Estructura</div>
+      <pre class="code-block p-4 bg-ink-100 rounded-xl border border-ink-200 text-xs text-ink-600 overflow-x-auto">~/.claude/plugins/${s.id}/
+├── .claude-plugin/plugin.json
+├── skills/${s.id}/
+│   ├── SKILL.md          (bilingüe ES + EN)
+│   ├── references/       (deep dives)
+│   ├── scripts/          (.ts ejecutables)
+│   ├── templates/        (copy-paste ready)
+│   └── assets/           (datasets)
+├── commands/${s.command.slice(1)}.md   (slash command)
+├── README.md
+└── LICENSE</pre>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="copyText('${s.samplePrompt.replace(/'/g, "\\'")}')"  class="py-3 bg-white text-black rounded-xl font-bold hover:bg-slate-100 transition flex items-center justify-center gap-2">
+        <i data-lucide="clipboard" class="w-4 h-4"></i>
+        Copiar prompt
+      </button>
+      <button class="py-3 border border-ink-200 rounded-xl font-semibold hover:bg-white transition flex items-center justify-center gap-2">
+        <i data-lucide="file-text" class="w-4 h-4"></i>
+        Ver docs completas
+      </button>
+    </div>
+  `;
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  lucide.createIcons();
+}
+
+function closeDetail() {
+  const m = document.getElementById('detailModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+
+function copyPrompt(id) {
+  const s = SKILLS.find(x => x.id === id);
+  copyText(s.samplePrompt);
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text);
+  const t = document.getElementById('toast');
+  t.classList.remove('translate-y-full');
+  t.classList.add('translate-y-0');
+  setTimeout(() => {
+    t.classList.add('translate-y-full');
+    t.classList.remove('translate-y-0');
+  }, 1800);
+}
+
+// Category filters
+document.getElementById('catFilters').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  document.querySelectorAll('#catFilters button').forEach(b => {
+    b.className = 'px-4 py-2 rounded-xl bg-white border border-ink-200 text-sm whitespace-nowrap hover:bg-ink-100';
+  });
+  e.target.className = 'px-4 py-2 rounded-xl bg-primary-500 text-white text-sm font-semibold whitespace-nowrap';
+  activeCat = e.target.dataset.cat;
+  renderSkills();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDetail();
+  if (e.key === '/' && e.target.tagName !== 'INPUT') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+renderSkills();
+lucide.createIcons();
+</script>
+
+</body>
+</html>
